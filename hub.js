@@ -4,13 +4,6 @@ function instagram(label='',handle='whowhatwherehouse',name='Who What Wherehouse
  return `<a class="instagram" href="https://www.instagram.com/${handle}/" target="_blank" rel="noopener" aria-label="${label || name+' on Instagram'}">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.7"/><circle cx="17.75" cy="6.25" r="1.3" fill="currentColor" stroke="none"/></svg>${label}</a>`;
 }
-const brand = `<a class="brand" href="what.html" aria-label="Who What Wherehouse home">
-<img src="media/eye.svg" alt="">
-<span>Who What<br>Wherehouse</span></a>`;
-document.querySelector('header').innerHTML = brand+`
-<nav aria-label="Main">${['who','what','where'].map(name=>`<a href="${name}.html" ${name===page?'aria-current="page"':''}>${name}</a>`).join('')}<a class="wear" href="https://maximusmakes.com/" title="Wear the Wherehouse · Maximus Makes" target="_blank" rel="noopener">WEAR<span aria-hidden="true">↗</span></a></nav>
-<div class="contact-links">${instagram()}${page==='where'?'<a class="party-link" href="#builder">Book a party <b></b></a>':'<button data-brief="General project">Start a project <b></b></button>'}</div>`;
-document.querySelector('footer').innerHTML = brand+`<a href="mailto:${address}">${address}</a>${instagram("@whowhatwherehouse")}<span>Santa Cruz, CA &nbsp; / &nbsp; Invite only</span>`;
 const updates=document.querySelector('.pop-up-links');
 if(updates){
  updates.insertAdjacentHTML('afterbegin',instagram('Follow on Instagram'));

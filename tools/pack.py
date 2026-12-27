@@ -15,7 +15,7 @@ def collect(name,ext):
  return ('\n;\n' if ext=='js' else '\n').join(parts).encode()
 files['quick/site.css']=collect('hub prints poster imaginatorium experience','css')
 files['quick/site.js']=collect('hub prints imaginatorium experience','js')
-for asset in ['swag.css','swag.js','party-bubbles.webp','party-max.webp']:
+for asset in ['swag.css','swag.js','party-bubbles.webp','party-max.webp','robots.txt','sitemap.xml','wherehouse-share.jpg']:
  files[asset]=Path(asset).read_bytes()
 for folder in ['media','quick']:
  for p in Path(folder).iterdir():
@@ -24,7 +24,7 @@ for folder in ['media','quick']:
 for f in ['index','what','where','who']:
  p=Path(f+'.html')
  text=p.read_text().replace('whowhatwherehouse.github.io','whowhatwherehouse.com')
- text=re.sub(r'<link rel="stylesheet".*?(?=<link rel="stylesheet" href="swag\.css|</head>)','<link rel="stylesheet" href="quick/site.css?v=twopaws">\n<script defer src="quick/site.js?v=twopaws"></script>\n',text,count=1,flags=re.S)
+ text=re.sub(r'<link rel="stylesheet".*?(?=<link rel="stylesheet" href="swag\.css|</head>)','<link rel="stylesheet" href="quick/site.css?v=snowpups">\n<script defer src="quick/site.js?v=nav1"></script>\n',text,count=1,flags=re.S)
  files[str(p)]=text.encode()
  for ref in re.findall('(?:src|href|poster|data-src|data-poster|data-full)="((?:media|quick)/[^"?]+)',text):
   assert ref in files,ref
