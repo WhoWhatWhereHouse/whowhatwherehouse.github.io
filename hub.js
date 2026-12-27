@@ -251,3 +251,19 @@ if(proof){
  };
  again.onclick=reset;
 }
+
+if(page==='what'){
+ const trigger=document.querySelector('.find-thuggy');
+ const photo=document.getElementById('thuggy');
+ const hide=photo.querySelector('.hide-thuggy');
+ function revealThuggy(show){
+  trigger.setAttribute('aria-expanded',show);
+  trigger.hidden=show;
+  photo.hidden=!show;
+  trigger.closest('.poster').classList.toggle('found',show);
+  (show?photo.querySelector('a'):trigger).focus({preventScroll:true});
+ }
+ trigger.onclick=()=>revealThuggy(true);
+ hide.onclick=()=>revealThuggy(false);
+ photo.onkeydown=e=>{if(e.key==='Escape')revealThuggy(false)};
+}

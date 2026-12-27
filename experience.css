@@ -173,3 +173,28 @@ header nav .wear:hover{color:var(--gold)}
  header nav a{font-size:9.5px}
  header button,.party-link{font-size:10px}
 }
+
+.find-thuggy,.find-thuggy:hover,.meet-thuggy{position:absolute;background:none;border:0;text-align:center;padding:0;display:block;right:1.3%;top:9%;width:16%;font:700 2.18vw/.97 var(--hand);color:var(--paper);transform:rotate(7deg);text-shadow:0 2px 5px #100721,1px 1px 2px #100721;z-index:2}
+.find-thuggy svg{width:56%;margin:0 auto .43em;transition:transform .3s}
+.find-thuggy:hover svg{transform:rotate(-11deg) scale(1.09)}
+.find-thuggy:hover,.meet-thuggy:hover{color:var(--gold)}
+.found .maker,.found .gallery-launch,.found .strokes{translate:-4vw 0}
+.thug-photo{position:absolute;right:-1.5%;width:27.8%;bottom:-3vw;transform:rotate(-5deg);filter:drop-shadow(.45vw .5vw 0 #140c2c);pointer-events:none}
+.meet-thuggy{top:11%;right:4%;width:17%;transform:rotate(7deg)}
+.meet-thuggy svg{width:31%;margin:1.2em auto 0;transform:rotate(-76deg)}
+.hide-thuggy,.hide-thuggy:hover{position:absolute;right:1vw;top:1vw;background:#0e0920bd;color:var(--paper);border:1px solid #fff8;width:36px;height:36px;display:grid;place-items:center;padding:0;font-size:22px}
+@media(max-width:760px){
+ .find-thuggy,.find-thuggy:hover,.meet-thuggy{top:auto;bottom:67vw;width:31%;right:1%;font-size:5vw}
+ .found .maker{translate:-13vw 0}
+ .found .strokes,.found .gallery-launch{translate:-4vw 0}
+ .found .gallery-launch{bottom:68vw}
+ .thug-photo{width:50%;right:-1vw;bottom:-3vw}
+ .meet-thuggy{bottom:57vw;right:3%;width:36%}
+ .meet-thuggy svg{margin-top:.82em}
+ .hide-thuggy,.hide-thuggy:hover{top:auto;bottom:84vw;right:3vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ .maker,.gallery-launch,.strokes{transition:translate .33s ease}
+ .thug-photo{animation:peek .46s cubic-bezier(.19,.84,.3,1.17)}
+ @keyframes peek{from{translate:5% 98%;opacity:0}to{translate:0 0;opacity:1}}
+}

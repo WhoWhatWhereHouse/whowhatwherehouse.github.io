@@ -8,13 +8,13 @@
 <meta name="description" content="Custom screen printing, festival art cars, LED builds and private parties with Thug Shells and Maximus Makes in Santa Cruz, California.">
 <link rel="icon" href="media/eye.svg">
 <link rel="stylesheet" href="hub.css">
-<script defer src="hub.js?v=wear"></script>
+<script defer src="hub.js?v=thuggy"></script>
 <link rel="stylesheet" href="prints.css">
 <link rel="stylesheet" href="poster.css">
 <script defer src="prints.js"></script>
 <link rel="stylesheet" href="imaginatorium.css">
 <script defer src="imaginatorium.js"></script>
-<link rel="stylesheet" href="experience.css?v=wear">
+<link rel="stylesheet" href="experience.css?v=thuggy">
 <script src="experience.js" defer></script>
 </head>
 <body data-page="what">
@@ -41,6 +41,30 @@
       <span>Meet Max!</span>
       <svg viewBox="0 0 112 60" aria-hidden="true"><path d="M4 12C22 55 82 60 107 8M87 16l21-11-2 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
+    <button class="find-thuggy" aria-expanded="false" aria-controls="thuggy">
+      <svg viewBox="0 0 166 168" aria-hidden="true">
+        <defs>
+          <path id="question" fill-rule="evenodd" d="M25 56Q25 3 87 5Q138 6 136 47Q135 73 103 86Q83 93 84 107L49 109Q46 79 71 66C85 58 100 55 100 43C100 31 79 28 70 40L65 55ZM69 116C95 115 91 150 69 151C40 154 43 117 69 116Z"/>
+        </defs>
+        <g transform="rotate(7 83 84)" stroke-linejoin="round">
+          <use href="#question" transform="translate(1 8)" fill="#ff488e" stroke="#130a27" stroke-width="12"/>
+          <use href="#question" transform="translate(1 7)" fill="#fc5096" stroke="#ff5096" stroke-width="4"/>
+          <use href="#question" fill="#93ffcf" stroke="#100a24" stroke-width="6"/>
+          <path d="M39 40Q45 17 76 15M56 130q3-6 10-6" fill="none" stroke="#fff2d0" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <path fill="#fff0ca" d="M132 88Q134 111 153 114Q134 117 132 139Q129 117 111 114Q129 111 132 88ZM17 55Q19 73 33 75Q19 77 17 95Q15 77 2 75Q15 73 17 55Z"/>
+      </svg>
+      <span>Where’s Thuggy?</span>
+    </button>
+    <div id="thuggy" hidden>
+      <svg class="thug-photo" viewBox="198 389 464 566" role="img" aria-label="Thug Shells with pink hair and two bubble blasters on the fuzzy Jeep" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="thug-clip"><path fill-rule="evenodd" clip-rule="evenodd" id="thug-outline" d="M273 960L295 891 298 855 309 828 293 812 291 792 302 788 312 734 327 730 326 715Q335 697 373 679L385 649 377 611Q367 650 349 655Q332 661 312 609L300 567 296 553 291 583Q270 590 245 575L249 559 257 553 261 515 253 491 265 416 273 415Q299 402 339 429L336 448 328 450 312 504 320 504 316 518 338 538 338 543 325 550 318 566 329 589 340 596 349 574 354 535Q360 508 389 500L371 497 392 467 390 449 402 445Q437 389 474 414Q491 425 497 482L497 506 504 535Q522 544 523 579L536 618 563 592 577 575 569 561 578 541 586 542 585 531 573 498 584 494 573 470Q576 463 593 462L604 489 611 489 633 554 612 568 607 564 593 585 576 606 573 625 538 663Q505 668 493 609L483 649 490 678Q545 686 566 727L565 696 578 676 572 660 595 662 592 680Q615 701 602 750L674 764 671 964Z"/></clipPath></defs>
+        <use href="#thug-outline" stroke="#fff1d3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="#120c2b"/>
+        <image href="media/thuggy.png" width="900" height="1200" clip-path="url(#thug-clip)"/>
+      </svg>
+      <a class="meet-thuggy" href="who.html#shells">Meet Thuggy!<svg viewBox="0 0 112 60" aria-hidden="true"><path d="M110 8Q90 60 9 29m16-13L6 29l14 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="hide-thuggy" aria-label="Hide Thuggy">×</button>
+    </div>
     <svg class="strokes" aria-hidden="true" viewBox="0 0 78 78"><path d="M8 46L35 57M25 12L49 40M60 4L65 28" fill="none" stroke="#ffefc9" stroke-width="6" stroke-linecap="round"/></svg>
   </section>
   <nav class="tiles" aria-label="Explore the Wherehouse">
