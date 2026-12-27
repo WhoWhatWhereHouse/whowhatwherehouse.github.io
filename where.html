@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="prints.css">
 <link rel="stylesheet" href="poster.css?v=fast1">
 <script defer src="prints.js?v=fast1"></script>
-<link rel="stylesheet" href="experience.css?v=fast1">
+<link rel="stylesheet" href="experience.css?v=lotus">
 <script src="experience.js?v=fast1" defer></script>
 <link rel="stylesheet" href="swag.css?v=1">
 <script src="swag.js?v=1" defer></script>
@@ -59,6 +59,44 @@
           <g transform="translate(1536 0) scale(-1 1)"><g class="beam-set"><path fill="url(#rose)" d="M463 320 1420 640 1120 884Z"/><path fill="url(#beam)" d="M606 320 1480 430 1330 691Z"/><path stroke="#ff73c6" stroke-width="3" d="M463 320 1410 650M463 320 1210 845"/></g></g>
           <g class="shine" fill="url(#pool)"><circle cx="768" cy="240" r="180"/><circle cx="463" cy="320" r="56"/><circle cx="606" cy="320" r="49"/><circle cx="930" cy="320" r="49"/><circle cx="1073" cy="320" r="56"/></g>
         </svg>
+        <svg data-layer="fire" viewBox="0 0 240 330" aria-hidden="true">
+          <defs>
+            <radialGradient id="heat"><stop stop-color="#fffabc"/><stop offset=".38" stop-color="#ff9b22" stop-opacity=".92"/><stop offset=".7" stop-color="#ff5716" stop-opacity=".55"/><stop offset="1" stop-color="#ff3220" stop-opacity="0"/></radialGradient>
+            <linearGradient id="copper"><stop stop-color="#30133c"/><stop offset=".19" stop-color="#96516b"/><stop offset=".33" stop-color="#ffb76f"/><stop offset=".54" stop-color="#a03731"/><stop offset=".83" stop-color="#41102a"/><stop offset="1" stop-color="#f8853b"/></linearGradient>
+            <linearGradient id="ember" x2=".2" y2="1"><stop stop-color="#fffeca"/><stop offset=".19" stop-color="#ffda57"/><stop offset=".45" stop-color="#ff6326"/><stop offset=".72" stop-color="#c62356"/><stop offset="1" stop-color="#341034"/></linearGradient>
+            <linearGradient id="flame" x2="0" y2="1"><stop stop-color="#ff5737"/><stop offset=".48" stop-color="#ff8b0b"/><stop offset=".8" stop-color="#ffe640"/><stop offset="1" stop-color="#fffed0"/></linearGradient>
+            <g id="lotus-side" stroke="#230e32" stroke-width="4" stroke-linejoin="round">
+              <path fill="url(#copper)" d="M121 222Q38 210 47 115Q81 131 97 159L120 215Z"/>
+              <path fill="url(#ember)" d="M124 223C61 232 41 209 9 145Q77 155 124 223Z"/>
+              <path fill="url(#copper)" d="M122 226Q49 184 83 99Q127 144 122 226Z"/>
+              <path fill="url(#ember)" d="M120 225Q77 219 68 146Q104 166 120 225Z"/>
+              <path d="M23 160Q68 182 83 210M86 119Q83 145 102 168M77 163Q87 190 100 201" fill="none" stroke="#ffc870" stroke-width="3"/>
+              <path fill="url(#copper)" d="M122 226Q71 249 30 201Q84 196 122 226Z"/>
+              <path d="M48 208Q66 221 98 222" fill="none" stroke="#ffb660" stroke-width="3"/>
+            </g>
+          </defs>
+          <ellipse cx="120" cy="295" rx="118" ry="33" fill="url(#heat)" opacity=".58"/>
+          <g stroke="#230f32" stroke-width="5" fill="url(#copper)">
+            <ellipse cx="120" cy="284" rx="53" ry="13"/>
+            <path d="M68 281L78 268L162 268L172 281Q120 294 68 281Z"/>
+            <path d="M94 215Q131 248 78 269Q120 282 162 269Q109 248 146 215Z"/>
+          </g>
+          <path d="M91 265Q113 253 108 238M80 279Q121 286 157 280" stroke="#ffd688" stroke-width="3" fill="none"/>
+          <circle class="fire-glow" cx="120" cy="127" r="145" fill="url(#heat)"/>
+          <g class="fire-plume">
+            <path fill="url(#flame)" d="M121 202Q34 165 59 80Q65 111 84 111C46 63 125 52 107 5Q150 37 127 84Q151 77 153 44Q177 71 158 113Q177 106 185 77Q206 180 121 202Z"/>
+            <path fill="#fff38e" d="M121 187Q77 167 76 118Q96 137 98 123Q86 97 117 63Q114 107 138 118Q152 110 145 91Q184 135 121 187Z"/>
+            <path fill="#fffdec" d="M116 184Q90 151 120 112Q118 134 136 143L138 166Z"/>
+          </g>
+          <use href="#lotus-side"/>
+          <use href="#lotus-side" transform="translate(240 0) scale(-1 1)"/>
+          <path fill="url(#ember)" stroke="#230e32" stroke-width="5" d="M120 232Q69 187 120 134Q170 187 120 232Z"/>
+          <path fill="#ffed78" stroke="#561c39" stroke-width="4" d="M120 217L108 190L120 162L132 190Z"/>
+          <g fill="#fff0a1" stroke="#ff8947" stroke-width="1.6">
+            <path d="M64 22q2 14 13 16-11 2-13 17-2-15-13-17 11-2 13-16ZM192 34q1 11 10 13-9 2-10 13-1-11-10-13 9-2 10-13Z"/>
+            <circle cx="37" cy="79" r="3"/><circle cx="165" cy="20" r="3"/><circle cx="203" cy="106" r="3"/>
+          </g>
+        </svg>
         <img data-layer="dj" loading="lazy" decoding="async" fetchpriority="low" src="quick/prop-dj-396.webp" alt="">
         <img data-layer="apparel" loading="lazy" decoding="async" fetchpriority="low" src="quick/prop-apparel-360.webp" alt="">
         <img data-layer="magic" loading="lazy" decoding="async" fetchpriority="low" src="quick/prop-magic-320.webp" alt="">
@@ -102,6 +140,7 @@
           <a class="swag-link" href="#swag">Design your party swag ↓</a>
           <button role="switch" data-gear="magic" aria-checked="true"><span>Magic<small>A live show with Magicology</small></span></button>
           <button role="switch" data-gear="car" aria-checked="false"><span>Custom creations<small>Art cars &amp; one-off installations</small></span></button>
+          <button role="switch" data-gear="fire" aria-checked="false"><span>Fire sculpture<small>An outdoor centerpiece, venue permitting</small></span></button>
           <button role="switch" data-gear="paint" data-kids-only aria-checked="false"><span>Face Paint &amp; Balloon Animals<small>Pick a design and take home a balloon buddy</small></span></button>
           <button role="switch" data-gear="hiphop" data-kids-only aria-checked="false"><span>Hip Hop Workshop<small>Write a rhyme and try the mic with Thug Shells</small></span></button>
         </div>

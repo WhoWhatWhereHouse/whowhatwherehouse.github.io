@@ -295,3 +295,14 @@ header nav .wear:hover{color:var(--gold)}
  #pack .pet-social{grid-area:auto;justify-self:start}
  #pack .pet-site .text{padding-bottom:0}
 }
+
+/* A metal lotus in the open bay, behind the festival car. */
+[data-layer=fire]{width:23%;right:10%;bottom:33%;overflow:visible}
+.stage:has([data-layer=fire].lit) [data-layer=car]{width:28%;bottom:3%;right:2%}
+.stage:has([data-layer=fire].lit) [data-layer=hiphop]{width:15%;top:5%;right:1%}
+@media(prefers-reduced-motion:no-preference){
+ [data-layer=fire].lit .fire-plume{transform-box:fill-box;transform-origin:50% 100%;animation:lotus-flame 1.7s ease-in-out infinite alternate}
+ [data-layer=fire].lit .fire-glow{animation:lotus-heat 1.2s ease-in-out infinite alternate}
+ @keyframes lotus-flame{0%,100%{transform:scale(.96,1.02) skewX(-3deg)}30%{transform:scale(1.05,.87) skewX(2deg)}56%{transform:scale(.94,1.06)}78%{transform:scale(1,.92) skewX(-1deg)}}
+ @keyframes lotus-heat{from{opacity:.66}to{opacity:1}}
+}
