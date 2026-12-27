@@ -4,18 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What we make · Who What Wherehouse</title>
-<link rel="canonical" href="https://whowhatwherehouse.github.io/">
+<link rel="canonical" href="https://whowhatwherehouse.com/">
 <meta name="description" content="Custom screen printing, festival art cars, LED builds and private parties with Thug Shells and Maximus Makes in Santa Cruz, California.">
 <link rel="icon" href="media/eye.svg">
+<link rel="preload" href="media/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="quick/sky-1080.webp" as="image" media="(max-width: 760px)">
+<link rel="preload" href="quick/sky-1700.webp" as="image" media="(min-width: 761px)">
+<link rel="preload" href="quick/thuggy-900.webp" as="image">
 <link rel="stylesheet" href="hub.css">
-<script defer src="hub.js?v=thuggy"></script>
+<script defer src="hub.js?v=fast1"></script>
 <link rel="stylesheet" href="prints.css">
-<link rel="stylesheet" href="poster.css">
-<script defer src="prints.js"></script>
+<link rel="stylesheet" href="poster.css?v=fast1">
+<script defer src="prints.js?v=fast1"></script>
 <link rel="stylesheet" href="imaginatorium.css">
-<script defer src="imaginatorium.js"></script>
-<link rel="stylesheet" href="experience.css?v=thuggy">
-<script src="experience.js" defer></script>
+<script defer src="imaginatorium.js?v=fast1"></script>
+<link rel="stylesheet" href="experience.css?v=fast1">
+<script src="experience.js?v=fast1" defer></script>
 </head>
 <body data-page="what">
 <header></header>
@@ -23,7 +27,7 @@
   <section class="poster">
     <div class="headline">
       <div class="place"><svg viewBox="0 0 48 25" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" aria-hidden="true"><path d="M2 13q5 5 11 0t11 0 11 0 11 0M2 20q5 5 11 0t11 0 11 0 11 0M15 11a9 9 0 0 1 18 0"/></svg>Santa Cruz, California</div>
-      <div class="wordmark"><h1><img fetchpriority="high" src="media/wherehouse.webp" width="1774" height="887" alt="Who What Wherehouse"></h1>
+      <div class="wordmark"><h1><img fetchpriority="high" srcset="quick/wherehouse-600.webp 600w, quick/wherehouse-960.webp 960w, quick/wherehouse-1440.webp 1440w, media/wherehouse.webp 1774w" sizes="(max-width: 760px) 89vw, 47vw" src="quick/wherehouse-1440.webp" width="1774" height="887" alt="Who What Wherehouse"></h1>
       <button class="eye-trigger" aria-haspopup="dialog" aria-label="Try screen printing" title="Pull a print"></button></div>
       <p>Screen printing, custom builds &amp; private parties<br class="wide"> by <a href="who.html">Thug Shells &amp; Maximus Makes.</a></p>
       <div class="actions">
@@ -31,17 +35,18 @@
         <button class="watch" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="m16 12 12 8-12 8Z"/></svg> Watch the reel</button>
       </div>
     </div>
-    <svg class="maker" role="img" aria-label="Max grinning over a bright pink screen at the wash station" viewBox="0 0 900 1200">
- <defs><clipPath id="paper"><path id="outline" clip-rule="evenodd" d="M62 1045L318 749 299 704 326 672Q328 658 322 620Q304 539 337 483Q333 460 341 428Q334 391 362 345L400 284Q346 261 356 188Q349 102 401 98L420 89 430 80 441 82Q508 61 511 146L520 164 517 171 534 204Q603 197 654 229Q674 257 692 360Q695 382 673 450L689 475Q715 475 719 491L716 499 708 502 704 494 685 512 679 510 667 519 671 535 660 537 651 522Q625 527 627 496L623 471 641 451 641 369 612 355Q584 391 588 446L594 467Q579 511 585 551L579 625 581 717 560 775 651 786 667 1190 64 1076Z M355 714L415 743 411 675 419 636Q372 573 383 544L393 493 379 505Q365 543 370 570L354 650 362 692Z M486 766L500 768 502 683 497 569 489 649Z"/></clipPath></defs>
- <use href="#outline" stroke="#fff0d4" stroke-width="11" stroke-linejoin="round" fill="#120d28" fill-rule="evenodd"/>
- <image href="media/max-squeegee.webp" width="900" height="1200" clip-path="url(#paper)"/>
-</svg>
-
-    <button class="gallery-launch" aria-haspopup="dialog" aria-label="See shop photos of Max">
-      <span>Meet Max!</span>
-      <svg viewBox="0 0 112 60" aria-hidden="true"><path d="M4 12C22 55 82 60 107 8M87 16l21-11-2 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button class="find-thuggy" aria-expanded="false" aria-controls="thuggy">
+    <div class="duo">
+      <div class="jeep">
+      <svg class="thug-photo" viewBox="198 389 464 566" role="img" aria-label="Thug Shells with pink hair and two bubble blasters on the fuzzy Jeep" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="thug-clip"><path fill-rule="evenodd" clip-rule="evenodd" id="thug-outline" d="M273 960L295 891 298 855 309 828 293 812 291 792 302 788 312 734 327 730 326 715Q335 697 373 679L385 649 377 611Q367 650 349 655Q332 661 312 609L300 567 296 553 291 583Q270 590 245 575L249 559 257 553 261 515 253 491 265 416 273 415Q299 402 339 429L336 448 328 450 312 504 320 504 316 518 338 538 338 543 325 550 318 566 329 589 340 596 349 574 354 535Q360 508 389 500L371 497 392 467 390 449 402 445Q437 389 474 414Q491 425 497 482L497 506 504 535Q522 544 523 579L536 618 563 592 577 575 569 561 578 541 586 542 585 531 573 498 584 494 573 470Q576 463 593 462L604 489 611 489 633 554 612 568 607 564 593 585 576 606 573 625 538 663Q505 668 493 609L483 649 490 678Q545 686 566 727L565 696 578 676 572 660 595 662 592 680Q615 701 602 750L674 764 671 964Z"/></clipPath></defs>
+        <use href="#thug-outline" stroke="#fff1d3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="#120c2b"/>
+        <image href="quick/thuggy-900.webp" width="900" height="1200" clip-path="url(#thug-clip)"/>
+      </svg>
+        <button class="blaster" aria-label="Blow bubbles from the orange bubble gun"></button>
+        <button class="blaster blue" aria-label="Blow bubbles from the blue bubble gun"></button>
+      </div>
+      <div class="person-tag tag-shells"><a class="meet-thuggy" href="who.html#shells">Meet Thuggy!<svg viewBox="0 0 112 60" aria-hidden="true"><path d="M110 8Q90 60 9 29m16-13L6 29l14 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span data-person="shells"></span></div>
+    <button class="find-max" aria-expanded="false" aria-controls="max-reveal">
       <svg viewBox="0 0 166 168" aria-hidden="true">
         <defs>
           <path id="question" fill-rule="evenodd" d="M25 56Q25 3 87 5Q138 6 136 47Q135 73 103 86Q83 93 84 107L49 109Q46 79 71 66C85 58 100 55 100 43C100 31 79 28 70 40L65 55ZM69 116C95 115 91 150 69 151C40 154 43 117 69 116Z"/>
@@ -54,29 +59,33 @@
         </g>
         <path fill="#fff0ca" d="M132 88Q134 111 153 114Q134 117 132 139Q129 117 111 114Q129 111 132 88ZM17 55Q19 73 33 75Q19 77 17 95Q15 77 2 75Q15 73 17 55Z"/>
       </svg>
-      <span>Where’s Thuggy?</span>
+      <span>Where’s Max?</span>
     </button>
-    <div id="thuggy" hidden>
-      <svg class="thug-photo" viewBox="198 389 464 566" role="img" aria-label="Thug Shells with pink hair and two bubble blasters on the fuzzy Jeep" xmlns="http://www.w3.org/2000/svg">
-        <defs><clipPath id="thug-clip"><path fill-rule="evenodd" clip-rule="evenodd" id="thug-outline" d="M273 960L295 891 298 855 309 828 293 812 291 792 302 788 312 734 327 730 326 715Q335 697 373 679L385 649 377 611Q367 650 349 655Q332 661 312 609L300 567 296 553 291 583Q270 590 245 575L249 559 257 553 261 515 253 491 265 416 273 415Q299 402 339 429L336 448 328 450 312 504 320 504 316 518 338 538 338 543 325 550 318 566 329 589 340 596 349 574 354 535Q360 508 389 500L371 497 392 467 390 449 402 445Q437 389 474 414Q491 425 497 482L497 506 504 535Q522 544 523 579L536 618 563 592 577 575 569 561 578 541 586 542 585 531 573 498 584 494 573 470Q576 463 593 462L604 489 611 489 633 554 612 568 607 564 593 585 576 606 573 625 538 663Q505 668 493 609L483 649 490 678Q545 686 566 727L565 696 578 676 572 660 595 662 592 680Q615 701 602 750L674 764 671 964Z"/></clipPath></defs>
-        <use href="#thug-outline" stroke="#fff1d3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="#120c2b"/>
-        <image href="media/thuggy.png" width="900" height="1200" clip-path="url(#thug-clip)"/>
-      </svg>
-      <a class="meet-thuggy" href="who.html#shells">Meet Thuggy!<svg viewBox="0 0 112 60" aria-hidden="true"><path d="M110 8Q90 60 9 29m16-13L6 29l14 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <button class="hide-thuggy" aria-label="Hide Thuggy">×</button>
+      <div id="max-reveal" hidden>
+    <svg class="maker" role="img" aria-label="Max grinning over a bright pink screen at the wash station" viewBox="0 0 900 1200">
+ <defs><clipPath id="paper"><path id="outline" clip-rule="evenodd" d="M62 1045L318 749 299 704 326 672Q328 658 322 620Q304 539 337 483Q333 460 341 428Q334 391 362 345L400 284Q346 261 356 188Q349 102 401 98L420 89 430 80 441 82Q508 61 511 146L520 164 517 171 534 204Q603 197 654 229Q674 257 692 360Q695 382 673 450L689 475Q715 475 719 491L716 499 708 502 704 494 685 512 679 510 667 519 671 535 660 537 651 522Q625 527 627 496L623 471 641 451 641 369 612 355Q584 391 588 446L594 467Q579 511 585 551L579 625 581 717 560 775 651 786 667 1190 64 1076Z M355 714L415 743 411 675 419 636Q372 573 383 544L393 493 379 505Q365 543 370 570L354 650 362 692Z M486 766L500 768 502 683 497 569 489 649Z"/></clipPath></defs>
+ <use href="#outline" stroke="#fff0d4" stroke-width="11" stroke-linejoin="round" fill="#120d28" fill-rule="evenodd"/>
+ <image data-src="quick/max-squeegee-1080.webp" width="900" height="1200" clip-path="url(#paper)"/>
+</svg>
+
+<div class="person-tag tag-max"><button class="gallery-launch" aria-haspopup="dialog" aria-label="See shop photos of Max">
+      <span>Meet Max!</span>
+      <svg viewBox="0 0 112 60" aria-hidden="true"><path d="M4 12C22 55 82 60 107 8M87 16l21-11-2 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button><span data-person="max"></span></div>
+        <button class="hide-max" aria-label="Hide Max">×</button>
+      </div>
     </div>
-    <svg class="strokes" aria-hidden="true" viewBox="0 0 78 78"><path d="M8 46L35 57M25 12L49 40M60 4L65 28" fill="none" stroke="#ffefc9" stroke-width="6" stroke-linecap="round"/></svg>
   </section>
   <nav class="tiles" aria-label="Explore the Wherehouse">
-    <a href="#print"><img src="media/max-printing.webp" alt=""><span>Screen printing</span><b></b></a>
-    <a href="#imaginatorium"><img src="media/jeep-stage.webp" alt=""><span>The Imaginatorium</span><b></b></a>
-    <a href="where.html"><img src="media/studio.webp" alt=""><span>Private events</span><b></b></a>
+    <a href="#print"><img loading="lazy" decoding="async" fetchpriority="low" srcset="quick/max-printing-480.webp 480w, quick/max-printing-840.webp 840w" sizes="(max-width: 760px) 100vw, 34vw" src="quick/max-printing-840.webp" alt=""><span>Screen printing</span><b></b></a>
+    <a href="#imaginatorium"><img loading="lazy" decoding="async" fetchpriority="low" srcset="quick/jeep-stage-480.webp 480w, quick/jeep-stage-840.webp 840w" sizes="(max-width: 760px) 100vw, 34vw" src="quick/jeep-stage-840.webp" alt=""><span>The Imaginatorium</span><b></b></a>
+    <a href="where.html"><img loading="lazy" decoding="async" fetchpriority="low" srcset="quick/studio-480.webp 480w, quick/studio-840.webp 840w" sizes="(max-width: 760px) 100vw, 34vw" src="quick/studio-840.webp" alt=""><span>Private events</span><b></b></a>
   </nav>
-  <dialog class="reel" aria-label="The Wherehouse reel"><button class="close" aria-label="Close reel">×</button><video controls playsinline muted preload="none" src="media/reel.mp4" aria-label="Max printing shirts and taking the LED Jeep for a spin"></video></dialog>
+  <dialog class="reel" aria-label="The Wherehouse reel"><button class="close" aria-label="Close reel">×</button><video controls playsinline muted preload="none" aria-label="Max printing shirts and taking the LED Jeep for a spin"><source src="quick/reel.mp4" media="(max-width: 760px)" type="video/mp4"><source src="media/reel.mp4" type="video/mp4"></video></dialog>
   <section class="split" id="print">
     <div class="garage">
       <div class="scene">
-        <img src="media/garage.webp" width="1536" height="1024" alt="Thug Shells driving her fuzzy little Jeep outside the Santa Cruz print shop">
+        <img loading="lazy" decoding="async" fetchpriority="low" srcset="quick/garage-768.webp 768w, quick/garage-1280.webp 1280w" sizes="(max-width: 760px) 88vw, 47vw" src="quick/garage-1280.webp" width="1536" height="1024" alt="Thug Shells driving her fuzzy little Jeep outside the Santa Cruz print shop">
         <div class="opening">
           <div id="shirts" inert>
             <button data-method="0" aria-label="Wave shirt, screen printing" aria-pressed="true"><span>1</span></button>
@@ -104,8 +113,8 @@
     <div class="kicker">Coach Shella ’26</div>
     <h2 id="proof-title">Pull a print</h2>
     <div class="proof-stage">
-      <img src="media/gold-frame.webp" loading="lazy" alt="The mesh screen for the Coach Shella design">
-      <img class="finish" src="media/gold-shirt.webp" loading="lazy" alt="The finished gold print on a black tee">
+      <img decoding="async" src="quick/gold-frame-520.webp" data-full="media/gold-frame.webp" loading="lazy" alt="The mesh screen for the Coach Shella design">
+      <img class="finish" decoding="async" src="quick/gold-shirt-520.webp" data-full="media/gold-shirt.webp" loading="lazy" alt="The finished gold print on a black tee">
       <div class="blade" aria-hidden="true"><span>↕</span></div>
       <input type="range" aria-label="Reveal the finished shirt" min="0" max="100" value="26" aria-describedby="instruction">
     </div>
@@ -126,8 +135,8 @@
     </div>
     <div class="jeep-view">
       <div class="compare">
-        <img class="day" src="media/jeep-day.webp" loading="lazy" alt="Thug Shells and the fuzzy Jeep before the show">
-        <img class="night" src="media/jeep-stage.webp" loading="lazy" alt="The same Jeep lit up on stage">
+        <img class="day" decoding="async" srcset="quick/jeep-day-480.webp 480w, quick/jeep-day-840.webp 840w" sizes="(max-width: 760px) 88vw, 35vw" src="quick/jeep-day-840.webp" loading="lazy" alt="Thug Shells and the fuzzy Jeep before the show">
+        <img class="night" decoding="async" srcset="quick/jeep-stage-480.webp 480w, quick/jeep-stage-840.webp 840w" sizes="(max-width: 760px) 88vw, 35vw" src="quick/jeep-stage-840.webp" loading="lazy" alt="The same Jeep lit up on stage">
         <div class="split-line" aria-hidden="true">↔</div>
         <input type="range" min="0" max="100" value="65" aria-label="Reveal the Jeep at showtime">
         <button class="spot sound" aria-label="Explore the hood speaker" aria-pressed="false">+</button>
@@ -140,7 +149,7 @@
   <section class="field-notes">
     <figure class="test-run">
       <div class="motion">
-        <video muted loop playsinline preload="none" aria-label="Max testing the little Jeep at night" poster="media/ride.jpg" src="media/ride.mp4"></video>
+        <video muted loop playsinline preload="none" aria-label="Max testing the little Jeep at night" data-poster="quick/ride-400.webp"><source src="quick/ride.mp4" media="(max-width: 760px)" type="video/mp4"><source src="media/ride.mp4" type="video/mp4"></video>
         <button class="pause" aria-label="Play background video"></button>
       </div>
       <figcaption>Max on a test drive</figcaption>
@@ -170,25 +179,25 @@
     <article id="project-gold" aria-label="Coach Shella" >
       <p>Max pulls gold across the mesh. The screen lifts to reveal tiny palms, hummingbirds and a DJ in a shell. <button class="try-proof" aria-haspopup="dialog">Pull a print yourself ↗</button></p>
       <div class="filmstrip">
-        <figure><video playsinline loop muted controls preload="none" poster="media/gold-pull.webp" src="media/gold.mp4" aria-label="Max pulls gold across the mesh. The screen lifts to reveal tiny palms, hummingbirds and a DJ in a shell."></video><figcaption>▶ &nbsp; Coach Shella · silent loop</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, The screen in daylight"><img loading="lazy" src="media/gold-frame.webp" alt="The screen in daylight"></button><figcaption>The screen in daylight</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, Coach Shella 2026 · Gold on black"><img loading="lazy" src="media/gold-shirt.webp" alt="Coach Shella 2026 · Gold on black"></button><figcaption>Coach Shella 2026 · Gold on black</figcaption></figure>
+        <figure><video playsinline loop muted controls preload="none" data-poster="quick/gold-pull-432.webp" src="media/gold.mp4" aria-label="Max pulls gold across the mesh. The screen lifts to reveal tiny palms, hummingbirds and a DJ in a shell."></video><figcaption>▶ &nbsp; Coach Shella · silent loop</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, The screen in daylight"><img loading="lazy" decoding="async" src="quick/gold-frame-520.webp" data-full="media/gold-frame.webp" alt="The screen in daylight"></button><figcaption>The screen in daylight</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, Coach Shella 2026 · Gold on black"><img loading="lazy" decoding="async" src="quick/gold-shirt-520.webp" data-full="media/gold-shirt.webp" alt="Coach Shella 2026 · Gold on black"></button><figcaption>Coach Shella 2026 · Gold on black</figcaption></figure>
       </div>
     </article>
     <article id="project-press" aria-label="Night shift" hidden>
       <p>Under the pink shop lights, the press makes its pass. Max lifts the shirt so the purple catches the light.</p>
       <div class="filmstrip">
-        <figure><video playsinline loop muted controls preload="none" poster="media/purple-pass.webp" src="media/press.mp4" aria-label="Under the pink shop lights, the press makes its pass. Max lifts the shirt so the purple catches the light."></video><figcaption>▶ &nbsp; Night shift · silent loop</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, Max at the press"><img loading="lazy" src="media/screen-press.webp" alt="Max at the press"></button><figcaption>Max at the press</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, The finished print"><img loading="lazy" src="media/purple-print.webp" alt="The finished print"></button><figcaption>The finished print</figcaption></figure>
+        <figure><video playsinline loop muted controls preload="none" data-poster="quick/purple-pass-432.webp" src="media/press.mp4" aria-label="Under the pink shop lights, the press makes its pass. Max lifts the shirt so the purple catches the light."></video><figcaption>▶ &nbsp; Night shift · silent loop</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, Max at the press"><img loading="lazy" decoding="async" src="quick/screen-press-520.webp" data-full="media/screen-press.webp" alt="Max at the press"></button><figcaption>Max at the press</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, The finished print"><img loading="lazy" decoding="async" src="quick/purple-print-520.webp" data-full="media/purple-print.webp" alt="The finished print"></button><figcaption>The finished print</figcaption></figure>
       </div>
     </article>
     <article id="project-lines" aria-label="Fine lines" hidden>
       <p>A work lamp, a steady hand and a whole lot of little triangles. Look closely at the lines between the green shapes.</p>
       <div class="filmstrip">
-        <figure><video playsinline loop muted controls preload="none" poster="media/fine-line.webp" src="media/lines.mp4" aria-label="A work lamp, a steady hand and a whole lot of little triangles. Look closely at the lines between the green shapes."></video><figcaption>▶ &nbsp; Fine lines · silent loop</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, Working by lamplight"><img loading="lazy" src="media/late-work.webp" alt="Working by lamplight"></button><figcaption>Working by lamplight</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, The pattern takes shape"><img loading="lazy" src="media/night-panel.webp" alt="The pattern takes shape"></button><figcaption>The pattern takes shape</figcaption></figure>
+        <figure><video playsinline loop muted controls preload="none" data-poster="quick/fine-line-432.webp" src="media/lines.mp4" aria-label="A work lamp, a steady hand and a whole lot of little triangles. Look closely at the lines between the green shapes."></video><figcaption>▶ &nbsp; Fine lines · silent loop</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, Working by lamplight"><img loading="lazy" decoding="async" src="quick/late-work-520.webp" data-full="media/late-work.webp" alt="Working by lamplight"></button><figcaption>Working by lamplight</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, The pattern takes shape"><img loading="lazy" decoding="async" src="quick/night-panel-520.webp" data-full="media/night-panel.webp" alt="The pattern takes shape"></button><figcaption>The pattern takes shape</figcaption></figure>
       </div>
     </article>
   </section>
@@ -203,7 +212,7 @@
     </div>
   </section>
   <section class="split reverse">
-    <figure class="photo"><img loading="lazy" src="media/jeep-stage.webp" alt="Thug Shells onstage with her microphone and the fuzzy Jeep"></figure>
+    <figure class="photo"><img loading="lazy" decoding="async" srcset="quick/jeep-stage-480.webp 480w, quick/jeep-stage-840.webp 840w" sizes="(max-width: 760px) 100vw, 34vw" src="quick/jeep-stage-840.webp" alt="Thug Shells onstage with her microphone and the fuzzy Jeep"></figure>
     <div><div class="kicker">Stage & studio</div>
       <h2>Book the crew</h2>
       <p>Book Thug Shells for DJ sets, freestyle rap and hosting. Bring Max in for lighting and your crew can go home with a shirt made for the night.</p>

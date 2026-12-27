@@ -52,7 +52,7 @@
 #imaginatorium .im-title p{margin:0}
 .build-lab,.field-notes{display:grid;align-items:center;gap:5vw;padding:4vw 0}
 .build-lab{grid-template-columns:1fr 1fr}
-#imaginatorium #builds{margin:3vw calc(-1 * var(--pad)) 0;padding-inline:var(--pad);background-image:linear-gradient(90deg,#0c071cf5 30%,#0c071c66),linear-gradient(0deg,#0c071cdd,transparent 42%),url(media/sky.webp)}
+#imaginatorium #builds{margin:3vw calc(-1 * var(--pad)) 0;padding-inline:var(--pad);background-image:linear-gradient(90deg,#0c071cf5 30%,#0c071c66),linear-gradient(0deg,#0c071cdd,transparent 42%),var(--sky-art)}
 #imaginatorium .test-run .pause{padding:0;background:#0a061dbb;color:white;border-color:#fffa;width:44px;height:44px;bottom:10px;right:10px}
 #imaginatorium .lab-copy h2{font-size:clamp(32px,3.5vw,95px)}
 .lab-copy .kicker{color:#ff80b1;transform:rotate(-3deg);font-size:clamp(30px,3.4vw,85px)}
@@ -174,27 +174,74 @@ header nav .wear:hover{color:var(--gold)}
  header button,.party-link{font-size:10px}
 }
 
-.find-thuggy,.find-thuggy:hover,.meet-thuggy{position:absolute;background:none;border:0;text-align:center;padding:0;display:block;right:1.3%;top:9%;width:16%;font:700 2.18vw/.97 var(--hand);color:var(--paper);transform:rotate(7deg);text-shadow:0 2px 5px #100721,1px 1px 2px #100721;z-index:2}
-.find-thuggy svg{width:56%;margin:0 auto .43em;transition:transform .3s}
-.find-thuggy:hover svg{transform:rotate(-11deg) scale(1.09)}
-.find-thuggy:hover,.meet-thuggy:hover{color:var(--gold)}
-.found .maker,.found .gallery-launch,.found .strokes{translate:-4vw 0}
-.thug-photo{position:absolute;right:-1.5%;width:27.8%;bottom:-3vw;transform:rotate(-5deg);filter:drop-shadow(.45vw .5vw 0 #140c2c);pointer-events:none}
-.meet-thuggy{top:11%;right:4%;width:17%;transform:rotate(7deg)}
-.meet-thuggy svg{width:31%;margin:1.2em auto 0;transform:rotate(-76deg)}
-.hide-thuggy,.hide-thuggy:hover{position:absolute;right:1vw;top:1vw;background:#0e0920bd;color:var(--paper);border:1px solid #fff8;width:36px;height:36px;display:grid;place-items:center;padding:0;font-size:22px}
+/* The cutouts, captions and little artist links on the gig poster. */
+.duo{position:absolute;inset:0;pointer-events:none}
+.duo :is(button,a){pointer-events:auto}
+.thug-photo,.maker{filter:drop-shadow(.45vw .55vw 0 #0a051d)}
+.jeep,.maker{position:absolute}
+.jeep{left:51%;width:41%;top:9vw;rotate:-3deg;z-index:1}
+.found .jeep{left:47%;width:34%;top:11vw}
+.maker{width:36%;left:69%;top:6.7vw;rotate:3deg}
+.duo .find-max,.person-tag,.person-tag .gallery-launch{padding:0;background:none;border:0;color:var(--paper);font:700 2.12vw/1 var(--hand);white-space:nowrap;text-shadow:0 2px 5px #100721,1px 1px 2px #100721}
+.duo .find-max{position:absolute;top:2.1vw;right:1vw;width:14%;display:block;rotate:7deg;z-index:2}
+.find-max svg{width:64%;margin:0 auto .27em;transition:transform .3s}
+.find-max:hover svg{transform:rotate(-11deg) scale(1.08)}
+.person-tag{position:absolute;display:flex;align-items:center;gap:.25vw;z-index:3;top:2.5vw}
+.tag-shells{left:51%;rotate:-6deg}
+.tag-max{left:75%;rotate:5deg}
+.person-tag .gallery-launch{position:static;display:block;font:inherit}
+.person-tag :is(.meet-thuggy,.gallery-launch) svg{position:absolute;width:5vw;top:98%;left:45%;pointer-events:none}
+.person-tag .meet-thuggy svg{transform:scaleX(-1) rotate(-18deg)}
+.person-tag .gallery-launch svg{transform:rotate(48deg);left:8%}
+.duo :is(.find-max,.gallery-launch,.meet-thuggy):hover{color:var(--gold)}
+.duo .hide-max{position:absolute;right:1vw;top:1vw;z-index:3;border:1px solid #fff6;background:#140929ba;color:var(--paper);font:26px/1 Arial;padding:0;width:42px;height:42px;justify-content:center}
+.duo .hide-max:hover{color:var(--gold)}
+[data-page=who] .inner h1{font-size:9vw;letter-spacing:-.08em}
+[data-page=who] .inner h1 span{color:var(--gold);display:inline-block;rotate:8deg;text-shadow:.018em .055em var(--pink)}
+.inner .pair img:first-child{object-position:53% 56%}
+.profile-title{display:flex;align-items:center;gap:1vw}
+.profiles .profile-title h2{font-size:3.4vw}
+[data-person]{position:relative;display:inline-grid;place-items:center;flex:none;width:clamp(44px,3.7vw,72px);height:clamp(44px,3.7vw,72px)}
+[data-person] button{background:transparent;color:var(--gold);font:700 clamp(26px,2.35vw,50px)/1 var(--display);text-shadow:1px 3px var(--pink);width:100%;height:100%;justify-content:center;padding:0;rotate:11deg}
+[data-person] button:hover{rotate:-9deg;color:var(--paper)}
+[data-person]>span{position:absolute;display:flex;align-items:center;left:0;background:var(--ink);color:var(--gold);border-radius:50px;box-shadow:0 0 0 1px #88ffd399,1px 3px var(--pink);pointer-events:auto}
+[data-person] a{display:grid;place-items:center;width:clamp(42px,3.3vw,62px);height:clamp(44px,3.3vw,62px);border-radius:50%;outline-offset:-3px}
+[data-person] a:hover{background:var(--gold);color:var(--ink)}
+[data-person] a svg{width:52%}
+.jeep .blaster{position:absolute;left:22%;top:4.8%;translate:-50% -50%;width:15%;min-width:42px;aspect-ratio:1;background:none;padding:0}
+.jeep .blue{left:84%;top:13.4%}
+.blaster i{position:absolute;height:auto;left:50%;top:50%;translate:-50% -50%;pointer-events:none;opacity:0;aspect-ratio:1;border-radius:100%;border:1px solid #fff9;background:radial-gradient(ellipse at 26% 22%,#fff 3%,#fff8 7%,transparent 14%),radial-gradient(ellipse at 67% 88%,#ff88dccc,transparent 29%),radial-gradient(circle,transparent 38%,#62f6ff4d 62%,#ffbaeff2 78%);box-shadow:inset 2px 1px 4px #74fedeaa,0 0 6px #86e4ff44}
+@media(max-width:1100px){
+ .tag-max{left:72%}
+ .profile-title [data-person]>span{top:90%;left:auto;right:0}
+}
 @media(max-width:760px){
- .find-thuggy,.find-thuggy:hover,.meet-thuggy{top:auto;bottom:67vw;width:31%;right:1%;font-size:5vw}
- .found .maker{translate:-13vw 0}
- .found .strokes,.found .gallery-launch{translate:-4vw 0}
- .found .gallery-launch{bottom:68vw}
- .thug-photo{width:50%;right:-1vw;bottom:-3vw}
- .meet-thuggy{bottom:57vw;right:3%;width:36%}
- .meet-thuggy svg{margin-top:.82em}
- .hide-thuggy,.hide-thuggy:hover{top:auto;bottom:84vw;right:3vw}
+ .duo{position:relative;inset:auto;height:96vw;margin-top:5vw}
+ .jeep{left:7%;width:85%;top:19vw}
+ .found .jeep{left:-2%;width:67%;top:22vw}
+ .maker{left:42%;width:78%;top:15vw}
+ .duo .find-max{top:0;right:2%;width:31%;font-size:5.3vw}
+ .person-tag{font-size:5.3vw;top:2vw}
+ .tag-shells{left:4%}
+ .tag-max{left:50%}
+ .person-tag :is(.meet-thuggy,.gallery-launch) svg{width:11vw}
+ .duo .hide-max{right:1.5vw;top:15vw;width:36px;height:36px}
+ .tag-max [data-person]>span{left:4px}
+ [data-page=who] .inner h1{font-size:18vw}
+ .profiles .profile-title h2{font-size:7.2vw}
+ .profile-title [data-person]>span{top:auto;left:0;right:auto}
+}
+@media(max-width:420px){
+ .tag-max [data-person]>span{left:4px}
+ .profile-title [data-person]>span{top:90%;right:0;left:auto}
+}
+@media(max-width:360px){
+ .tag-max [data-person]>span{left:auto;right:0;top:90%}
+ .tag-max:has([aria-expanded=true]) .gallery-launch svg{visibility:hidden}
 }
 @media(prefers-reduced-motion:no-preference){
- .maker,.gallery-launch,.strokes{transition:translate .33s ease}
- .thug-photo{animation:peek .46s cubic-bezier(.19,.84,.3,1.17)}
+ .jeep{transition:width .37s,left .37s,top .37s}
+ .maker{animation:peek .46s cubic-bezier(.19,.84,.3,1.17)}
  @keyframes peek{from{translate:5% 98%;opacity:0}to{translate:0 0;opacity:1}}
 }
+@media(prefers-reduced-motion:reduce){.blaster{display:none}}

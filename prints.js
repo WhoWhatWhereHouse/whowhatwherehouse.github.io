@@ -20,7 +20,7 @@
  function show(n) {
   current=(n+items.length)%items.length;
   const selected=items[current];
-  photo.src=selected.src;
+  photo.src=selected.dataset.full || selected.src;
   photo.alt=selected.alt;
   lightbox.querySelector('span').textContent=(current+1)+' / '+items.length+' · '+selected.alt;
  }

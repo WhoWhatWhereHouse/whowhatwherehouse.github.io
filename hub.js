@@ -1,7 +1,7 @@
 const page = document.body.dataset.page;
 const address = 'thugshells@gmail.com';
-function instagram(label=''){
- return `<a class="instagram" href="https://www.instagram.com/whowhatwherehouse/" target="_blank" rel="noopener" aria-label="${label || 'Who What Wherehouse on Instagram'}">
+function instagram(label='',handle='whowhatwherehouse',name='Who What Wherehouse'){
+ return `<a class="instagram" href="https://www.instagram.com/${handle}/" target="_blank" rel="noopener" aria-label="${label || name+' on Instagram'}">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.7"/><circle cx="17.75" cy="6.25" r="1.3" fill="currentColor" stroke="none"/></svg>${label}</a>`;
 }
 const brand = `<a class="brand" href="what.html" aria-label="Who What Wherehouse home">
@@ -151,7 +151,7 @@ if (page==='what') {
  document.body.insertAdjacentHTML('beforeend',`
  <dialog class="gallery" aria-label="Shop photos">
   <figure><button class="close" aria-label="Close gallery">×</button>
-   <img src="media/max-printing.webp" alt="">
+   <img alt="">
    <figcaption><button aria-label="Previous photo">←</button><span aria-live="polite"></span><button aria-label="Next photo">→</button></figcaption>
   </figure>
  </dialog>`);
@@ -189,6 +189,16 @@ if (reel) {
  reel.onclick=e=>{if(e.target===reel)reel.close()};
  reel.onclose=()=>movie.pause();
 }
+// Fetch posters near the viewport, including panels that start hidden.
+const posterObserver = new IntersectionObserver(entries=>{
+ for(const {target, isIntersecting} of entries){
+  if(!isIntersecting)continue;
+  target.poster=target.dataset.poster;
+  posterObserver.unobserve(target);
+ }
+},{rootMargin:'320px 0px'});
+document.querySelectorAll('video[data-poster]').forEach(v=>posterObserver.observe(v));
+
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.motion').forEach(frame=>{
  const movie=frame.querySelector('video');
@@ -210,7 +220,7 @@ document.querySelectorAll('.motion').forEach(frame=>{
   visible=entry.isIntersecting;sync();
  }).observe(frame);
  document.addEventListener('visibilitychange',sync);
- reduceMotion.addEventListener('change',()=>{requested=!reduceMotion.matches;sync()});
+ reduceMotion.addEventListener('change',()=>{requested=!reduceMotion.matches && !navigator.connection?.saveData;sync()});
 });
 
 // Pull the squeegee down to compare the real mesh and the finished shirt.
@@ -253,17 +263,94 @@ if(proof){
 }
 
 if(page==='what'){
- const trigger=document.querySelector('.find-thuggy');
- const photo=document.getElementById('thuggy');
- const hide=photo.querySelector('.hide-thuggy');
- function revealThuggy(show){
+ const trigger=document.querySelector('.find-max');
+ const photo=document.getElementById('max-reveal');
+ const hide=photo.querySelector('.hide-max');
+ const portrait=photo.querySelector('image');
+ function loadPortrait(){
+  if(!portrait.hasAttribute('href'))portrait.setAttribute('href',portrait.dataset.src);
+ }
+ trigger.addEventListener('pointerenter',loadPortrait,{once:true});
+ trigger.addEventListener('focus',loadPortrait,{once:true});
+ function revealMax(show){
+  if(show)loadPortrait();
   trigger.setAttribute('aria-expanded',show);
   trigger.hidden=show;
   photo.hidden=!show;
   trigger.closest('.poster').classList.toggle('found',show);
-  (show?photo.querySelector('a'):trigger).focus({preventScroll:true});
+  (show?photo.querySelector('.gallery-launch'):trigger).focus({preventScroll:true});
  }
- trigger.onclick=()=>revealThuggy(true);
- hide.onclick=()=>revealThuggy(false);
- photo.onkeydown=e=>{if(e.key==='Escape')revealThuggy(false)};
+ trigger.onclick=()=>revealMax(true);
+ hide.onclick=()=>revealMax(false);
+ photo.onkeydown=e=>{if(e.key==='Escape')revealMax(false)};
 }
+
+// Each artist has their own pair of links, separate from the Wherehouse account.
+const artists={
+ shells:['Thug Shells','thugshells.com','thugshells'],
+ max:['Maximus Makes','maximusmakes.com','maximus_makes']
+};
+document.querySelectorAll('[data-person]').forEach(slot=>{
+ const id=slot.dataset.person;
+ const [name,website,handle]=artists[id];
+ slot.innerHTML=`<button type="button" aria-label="Show ${name} website and Instagram" aria-controls="links-${id}" aria-expanded="false" title="${name} links">?</button>
+ <span id="links-${id}" hidden>
+  <a href="https://${website}/" target="_blank" rel="noopener" aria-label="${name} website" title="${website}">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+  </a>${instagram('',handle,name)}
+ </span>`;
+ const toggle=slot.querySelector('button'), links=toggle.nextElementSibling;
+ function expand(open){
+  toggle.setAttribute('aria-expanded',open);
+  toggle.hidden=open;
+  links.hidden=!open;
+ }
+ toggle.onclick=()=>{expand(true);links.firstElementChild.focus({preventScroll:true})};
+ slot.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && !links.hidden){
+   event.stopPropagation();
+   expand(false);
+   toggle.focus({preventScroll:true});
+  }
+ });
+ for(const action of ['pointerdown','focusin']){
+  document.addEventListener(action,event=>{
+   if(!links.hidden && !slot.contains(event.target))expand(false);
+  });
+ }
+});
+
+// Anchor each spray to its nozzle so it follows the photo as Max pops in.
+document.querySelectorAll('.blaster').forEach((gun,index)=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let timer;
+ function spray(count){
+  if(reduce.matches || gun.childElementCount>20)return;
+  const width=gun.offsetWidth;
+  for(let i=0;i<count;i++){
+   const bubble=document.createElement('i');
+   bubble.setAttribute('aria-hidden','true');
+   gun.append(bubble);
+   const size=width*(.2+Math.random()*.48);
+   const drift=(Math.random()*.85-(index ? .85 : .42))*width*2.4;
+   const rise=width*(1.55+Math.random()*1.55);
+   bubble.style.width=size+'px';
+   const pop=bubble.animate([
+    {transform:'scale(.12)',opacity:0},
+    {transform:'translate(0,-12px) scale(.75)',opacity:.96,offset:.14},
+    {transform:`translate(${drift*.4}px,${-rise*.5}px) scale(.94)`,opacity:.9,offset:.54},
+    {transform:`translate(${drift}px,${-rise}px) scale(1.15)`,opacity:0}
+   ],{duration:1750+Math.random()*1500,delay:i*115});
+   pop.onfinish=()=>bubble.remove();
+  }
+ }
+ gun.onclick=()=>spray(9);
+ const observer=new IntersectionObserver(([entry])=>{
+  clearInterval(timer);
+  if(entry.isIntersecting){
+   spray(4);
+   timer=setInterval(()=>{if(!document.hidden)spray(3)},index?3150:2420);
+  }
+ });
+ observer.observe(gun);
+});

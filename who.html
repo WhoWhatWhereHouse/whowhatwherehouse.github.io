@@ -4,48 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who we are · Who What Wherehouse</title>
-<link rel="canonical" href="https://whowhatwherehouse.github.io/who.html">
+<link rel="canonical" href="https://whowhatwherehouse.com/who.html">
 <meta name="description" content="Meet Thug Shells, Maximus Makes and the Santa Cruz artists and engineers behind Who What Wherehouse.">
 <link rel="icon" href="media/eye.svg">
+<link rel="preload" href="media/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="quick/sky-1080.webp" as="image" media="(max-width: 760px)">
+<link rel="preload" href="quick/sky-1700.webp" as="image" media="(min-width: 761px)">
 <link rel="stylesheet" href="hub.css">
-<script defer src="hub.js?v=thuggy"></script>
+<script defer src="hub.js?v=fast1"></script>
 <link rel="stylesheet" href="prints.css">
-<link rel="stylesheet" href="poster.css">
-<script defer src="prints.js"></script>
-<link rel="stylesheet" href="experience.css?v=thuggy">
-<script src="experience.js" defer></script>
+<link rel="stylesheet" href="poster.css?v=fast1">
+<script defer src="prints.js?v=fast1"></script>
+<link rel="stylesheet" href="experience.css?v=fast1">
 </head>
 <body data-page="who">
 <header></header>
 <main>
   <section class="hero inner">
-    <div class="back pair"><img src="media/jeep-day.webp" alt="Thug Shells on the blue mini Jeep"><img src="media/coach.webp" alt="Max smiling at the screen printing table"></div>
+    <div class="back pair"><img decoding="async" srcset="quick/shells-live-480.webp 480w, quick/shells-live-840.webp 840w" sizes="(max-width: 760px) 43vw, 24vw" src="quick/shells-live-840.webp" alt="Thug Shells laughing at the decks in pink and blue stage lights"><img decoding="async" srcset="quick/max-at-press-480.webp 480w, quick/max-at-press-840.webp 840w" sizes="(max-width: 760px) 43vw, 24vw" src="quick/max-at-press-840.webp" alt="Max grinning as he pulls a gold print at the press"></div>
     <div class="headline">
       <div class="kicker"><i></i> Santa Cruz, California</div>
-      <h1>Meet the <em>crew</em></h1>
+      <h1>WHO<span>?</span></h1>
       <p>We’re Thug Shells and Maximus Makes, a husband-and-wife team with a print shop and a whole lot of talented neighbors.</p>
       <button data-brief="Collaboration">Let's collaborate <b></b></button>
     </div>
   </section>
   <section class="profiles">
-    <article id="shells"><div class="kicker">On the mic</div><h2>Thug Shells</h2><p>DJ, freestyle rapper and entertainer. Give her three words and a beat. Shells also runs the livestream studio and helps artists build their own broadcasts.</p><a class="text" href="https://thugshells.com/">Visit Thug Shells <b></b></a></article>
-    <article><div class="kicker">At the press</div><h2>Maximus Makes</h2><p>An engineer with a soft spot for heavyweight cotton. Max prints apparel, weaves LEDs into clothes, builds tiny festival cars and designs laser shows.</p><a class="text" href="https://maximusmakes.com/">Visit Maximus Makes <b></b></a></article>
+    <article id="shells"><div class="kicker">On the mic</div><div class="profile-title"><h2>Thug Shells</h2><span data-person="shells"></span></div><p>DJ, freestyle rapper and entertainer. Give her three words and a beat. Shells also runs the livestream studio and helps artists build their own broadcasts.</p><a class="text" href="https://thugshells.com/">Visit Thug Shells <b></b></a></article>
+    <article><div class="kicker">At the press</div><div class="profile-title"><h2>Maximus Makes</h2><span data-person="max"></span></div><p>An engineer with a soft spot for heavyweight cotton. Max prints apparel, weaves LEDs into clothes, builds tiny festival cars and designs laser shows.</p><a class="text" href="https://maximusmakes.com/">Visit Maximus Makes <b></b></a></article>
   </section>
   <section class="prints" id="prints" aria-label="Maximus Makes"><div class="kicker">Maximus Makes</div><h2>Behind the screen</h2><div class="choices" aria-label="Projects" role="group"><button aria-pressed="true" aria-controls="project-mint">Meet Max</button><button aria-pressed="false" aria-controls="project-pink">Wash day</button></div>
     <article id="project-mint" aria-label="Meet Max" >
       <p>Give Max a screen big enough to hide behind and he’ll still find a way to grin at the camera.</p>
       <div class="filmstrip">
-        <figure><video playsinline loop muted controls preload="none" poster="media/mint-grin.webp" src="media/mint.mp4" aria-label="Give Max a screen big enough to hide behind and he’ll still find a way to grin at the camera."></video><figcaption>▶ &nbsp; Meet Max · silent loop</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, A mint-green screen"><img loading="lazy" src="media/mint-screen.webp" alt="A mint-green screen"></button><figcaption>A mint-green screen</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, Max at the table"><img loading="lazy" src="media/max-press.webp" alt="Max at the table"></button><figcaption>Max at the table</figcaption></figure>
+        <figure><video playsinline loop muted controls preload="none" data-poster="quick/mint-grin-432.webp" src="media/mint.mp4" aria-label="Give Max a screen big enough to hide behind and he’ll still find a way to grin at the camera."></video><figcaption>▶ &nbsp; Meet Max · silent loop</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, A mint-green screen"><img loading="lazy" decoding="async" src="quick/mint-screen-520.webp" data-full="media/mint-screen.webp" alt="A mint-green screen"></button><figcaption>A mint-green screen</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, Max at the table"><img loading="lazy" decoding="async" src="quick/max-press-520.webp" data-full="media/max-press.webp" alt="Max at the table"></button><figcaption>Max at the table</figcaption></figure>
       </div>
     </article>
     <article id="project-pink" aria-label="Wash day" hidden>
       <p>Even the cleanup gets its own color palette. Hot pink mesh, a blue tub and a little afternoon sun.</p>
       <div class="filmstrip">
-        <figure><video playsinline loop muted controls preload="none" poster="media/pink-detail.webp" src="media/pink.mp4" aria-label="Even the cleanup gets its own color palette. Hot pink mesh, a blue tub and a little afternoon sun."></video><figcaption>▶ &nbsp; Wash day · silent loop</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, Ready for a rinse"><img loading="lazy" src="media/pink-frame.webp" alt="Ready for a rinse"></button><figcaption>Ready for a rinse</figcaption></figure>
-        <figure><button aria-label="Enlarge photo, Max on wash duty"><img loading="lazy" src="media/pink-screen.webp" alt="Max on wash duty"></button><figcaption>Max on wash duty</figcaption></figure>
+        <figure><video playsinline loop muted controls preload="none" data-poster="quick/pink-detail-432.webp" src="media/pink.mp4" aria-label="Even the cleanup gets its own color palette. Hot pink mesh, a blue tub and a little afternoon sun."></video><figcaption>▶ &nbsp; Wash day · silent loop</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, Ready for a rinse"><img loading="lazy" decoding="async" src="quick/pink-frame-520.webp" data-full="media/pink-frame.webp" alt="Ready for a rinse"></button><figcaption>Ready for a rinse</figcaption></figure>
+        <figure><button aria-label="Enlarge photo, Max on wash duty"><img loading="lazy" decoding="async" src="quick/pink-screen-520.webp" data-full="media/pink-screen.webp" alt="Max on wash duty"></button><figcaption>Max on wash duty</figcaption></figure>
       </div>
     </article>
   </section>
@@ -58,15 +60,15 @@
     </div>
   </section>
   <section class="backstage" id="dogs"><div class="motion">
- <video muted loop playsinline preload="none" aria-label="The shop dogs napping under the projection in the Wherehouse" poster="media/dogs.jpg" src="media/dogs.mp4"></video>
+ <video muted loop playsinline preload="none" aria-label="The shop dogs napping under the projection in the Wherehouse" data-poster="quick/dogs-480.webp"><source src="quick/dogs.mp4" media="(max-width: 760px)" type="video/mp4"><source src="media/dogs.mp4" type="video/mp4"></video>
  <button class="pause" aria-label="Play background video"></button>
  </div>
     <div><div class="kicker">Meanwhile, on the couch…</div><h2>Quality<br>control</h2><p>Our shop dogs sleep through soundcheck. They wake up for fittings.</p>
     <a class="button" href="#pack">See the dog projects ↓</a></div>
   </section>
   <section class="profiles" id="pack">
-    <article><img class="dogprint" loading="lazy" src="media/dawgs-tee.webp" alt="Thug Shells is for the Dawgs shirt on the press"><div class="kicker">Our nonprofit</div><h2>For My Dawgs</h2><p>Thug Shells brings live music and adoption pop-ups together to help shelter dogs find a home.</p><a class="text" href="https://formydawgs.org/">Meet the pack <b></b></a></article>
-    <article><img class="dogprint" loading="lazy" src="media/dog-tee.webp" alt="One of the shop dogs modeling a black tee"><div class="kicker">In the works</div><h2>Surf City Dog Drip</h2><p>Hand-printed hoodies for the four-legged side of Santa Cruz. Made for chilly mornings by the water.</p><a class="text" href="https://surfcitydogdrip.com/">See the gear <b></b></a></article>
+    <article><img class="dogprint" loading="lazy" decoding="async" src="quick/dawgs-tee-520.webp" data-full="media/dawgs-tee.webp" alt="Thug Shells is for the Dawgs shirt on the press"><div class="kicker">Our nonprofit</div><h2>For My Dawgs</h2><p>Thug Shells brings live music and adoption pop-ups together to help shelter dogs find a home.</p><a class="text" href="https://formydawgs.org/">Meet the pack <b></b></a></article>
+    <article><img class="dogprint" loading="lazy" decoding="async" src="quick/dog-tee-520.webp" data-full="media/dog-tee.webp" alt="One of the shop dogs modeling a black tee"><div class="kicker">In the works</div><h2>Surf City Dog Drip</h2><p>Hand-printed hoodies for the four-legged side of Santa Cruz. Made for chilly mornings by the water.</p><a class="text" href="https://surfcitydogdrip.com/">See the gear <b></b></a></article>
   </section>
 </main>
 <footer></footer>

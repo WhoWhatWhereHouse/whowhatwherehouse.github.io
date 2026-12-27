@@ -5,7 +5,7 @@
   const media = name => 'media/' + name;
   const project = (title, group, label, description, a, b, movie, first, second) =>
     ({title, group, label, description, a:media(a), b:media(b), cover:media(b),
-      film:movie && media(movie), first, second});
+      film:movie && (movie==='ride.mp4' && matchMedia('(max-width: 760px)').matches ? 'quick/ride.mp4' : media(movie)), first, second});
   const items = [
     project('The fuzzy Jeep','On wheels','Art car · LEDs','A speaker on the hood, blue fuzz down the sides and a bird in a cowboy hat. Max built it small enough for Thug Shells to drive right onto the stage.',
       'jeep-day.webp','jeep-stage.webp','ride.mp4','Daylight','Showtime'),
@@ -65,7 +65,8 @@
     shown.forEach(item=>{
       const b=button('',()=>open(item));
       b.className='im-card'; b.setAttribute('aria-haspopup','dialog');
-      const photo=new Image(); photo.alt=''; photo.loading='lazy'; photo.src=item.cover;
+      const photo=new Image(); photo.alt=''; photo.loading='lazy'; photo.decoding='async';
+      photo.src=item.cover.replace('media/','quick/').replace('.webp',item.b==='media/jeep-stage.webp'?'-480.webp':'-520.webp');
       b.append(photo);
       for(const [tag,copy] of [['i','Nº '+String(items.indexOf(item)+1).padStart(2,'0')],['strong',item.title],['span',item.label]]){
         const el=document.createElement(tag); el.textContent=copy; b.append(el);

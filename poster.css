@@ -1,3 +1,5 @@
+:root{--sky-art:url(quick/sky-1700.webp)}
+@media(max-width:760px){:root{--sky-art:url(quick/sky-1080.webp)}}
 @font-face{font-family:Space;src:url(media/space-medium.woff2);font-weight:500;font-display:swap}
 @font-face{font-family:Space;src:url(media/space-grotesk.woff2);font-weight:700;font-display:swap}
 @font-face{font-family:Wide;src:url(media/unbounded.woff2);font-weight:700;font-display:swap}
@@ -24,7 +26,7 @@ button[data-brief]:not(header button,.text):hover,.button:hover,form button:hove
 .kicker,.rows small,figcaption{font:700 clamp(25px,2.35vw,58px)/1 var(--hand);text-transform:none;letter-spacing:-.02em;color:var(--gold)}
 .kicker{transform:rotate(-3deg);transform-origin:0 50%;width:fit-content}
 .kicker i{display:none}
-.poster,.inner{isolation:isolate;background:var(--ink) url(media/sky.webp) center/100% 100% no-repeat;position:relative;overflow:hidden}
+.poster,.inner{isolation:isolate;background:var(--ink) var(--sky-art) center/100% 100% no-repeat;position:relative;overflow:hidden}
 .poster{min-height:46.5vw;display:flex;align-items:center;padding:3.3vw var(--pad) 5.2vw}
 .poster .headline{width:48%;position:relative;z-index:2;mix-blend-mode:normal}
 .place,.actions,.watch{display:flex;align-items:center}
@@ -42,11 +44,6 @@ button[data-brief]:not(header button,.text):hover,.button:hover,form button:hove
 .watch svg{width:2.35em;transition:transform .22s}
 .watch:hover{color:var(--gold)}
 .watch:hover svg{transform:scale(1.12)}
-.maker{position:absolute;width:47%;left:46.9%;top:-1%;filter:drop-shadow(.5vw .7vw 0 #120c2b);transform:rotate(3deg);pointer-events:none}
-.strokes{position:absolute;width:5.1%;left:60%;top:6%;transform:rotate(-10deg)}
-.gallery-launch,.gallery-launch:hover{position:absolute;top:24%;left:52%;right:auto;bottom:auto;width:12%;padding:0;color:var(--paper);font:700 2.2vw/.94 var(--hand);display:block;background:none;transform:rotate(-12deg);border:none;text-shadow:0 1px 4px #110a20}
-.gallery-launch svg{width:61%;margin-left:43%;transform:rotate(4deg)}
-.gallery-launch:hover{color:var(--gold)}
 .tiles{position:relative;display:flex;gap:0;padding:0;background:#0c071b;margin:-.8vw 0 0;isolation:isolate}
 .tiles:before,.tiles:after{content:"";position:absolute;z-index:2;height:1.65vw;top:-.8vw;left:0;right:0;background:var(--paper);clip-path:polygon(0 23%,4% 35%,6% 27%,6.4% 38%,8% 29%,12% 46%,14% 37%,18% 52%,23% 39%,25% 52%,30% 31%,32% 44%,35% 36%,39% 54%,42% 28%,44% 36%,45% 22%,50% 39%,53% 35%,56% 53%,60% 46%,61% 52%,63% 31%,65% 42%,69% 29%,73% 40%,79% 23%,80% 42%,85% 35%,89% 48%,93% 29%,96% 37%,100% 18%,100% 53%,96% 59%,92% 49%,86% 69%,85% 62%,80% 77%,77% 57%,70% 69%,69% 60%,63% 71%,61% 66%,56% 78%,54% 60%,50% 72%,48% 58%,44% 73%,41% 65%,38% 78%,36% 65%,32% 76%,30% 57%,28% 61%,25% 77%,20% 65%,19% 78%,17% 70%,14% 80%,9% 61%,8% 68%,5% 56%,4% 64%,0 54%)}
 .tiles:after{top:auto;bottom:-.75vw;transform:rotate(180deg);background:#0c071b}
@@ -75,7 +72,7 @@ details summary{font-weight:700}
 .rows b{width:1em}
 .split,.profiles,.notice,.prints{padding:6vw var(--pad)}
 .profiles article h2{font-size:clamp(32px,3.6vw,100px)}
-#builds,.backstage{background:linear-gradient(90deg,#0c071cea 30%,#0c071c44),url(media/sky.webp) center/cover}
+#builds,.backstage{background:linear-gradient(90deg,#0c071cea 30%,#0c071c44),var(--sky-art) center/cover}
 .twins{gap:1.5vw}
 .twins figure,.photo,.pair img,.filmstrip figure:not(:first-child){padding:.75vw;background:var(--paper);color:var(--ink);box-shadow:0 1vw 2.4vw #09011980;transform:rotate(-4deg)}
 .twins figure:last-child,.pair img:last-child,.filmstrip figure:last-child{transform:rotate(4deg)}
@@ -131,9 +128,6 @@ footer{border-color:#fff2}
  .poster .actions{gap:1.6vw}
  .poster .actions>*{font-size:14px}
  .inner .headline p{font-size:16px}
- .maker{width:51%;left:45%}
- .strokes{left:58%}
- .gallery-launch{font-size:2.55vw}
 }
 @media(max-width:760px){
  :root{--bar:72px;--pad:6vw}
@@ -154,9 +148,6 @@ footer{border-color:#fff2}
  .poster .actions{gap:5vw}
  .poster .actions>*{font-size:clamp(14px,3.7vw,19px)}
  .poster .button{padding:1em 1.16em}
- .maker{position:relative;top:auto;left:auto;margin:3.8vw 0 -19vw 4%;width:91%}
- .strokes{width:9%;top:auto;bottom:83vw;left:28%}
- .gallery-launch,.gallery-launch:hover{width:25%;top:auto;left:6%;bottom:64vw;font-size:5.5vw}
  .tiles{display:block;padding:0}
  .tiles a,.tiles a:first-child{width:100%;aspect-ratio:2.67;padding:5vw;font-size:5.1vw}
  .tiles a+a{border:0;border-top:3px solid var(--ink)}
@@ -197,7 +188,6 @@ footer{border-color:#fff2}
  .poster p{width:91%}
 }
 @media(prefers-reduced-motion:no-preference){
- .strokes{animation:pulse 4.5s infinite;transform-origin:bottom right}
  @keyframes pulse{0%,10%,20%,100%{transform:scale(1) rotate(-10deg)}5%,15%{transform:scale(1.15) rotate(-7deg)}}
 }
 
