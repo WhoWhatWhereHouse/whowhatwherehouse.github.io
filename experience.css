@@ -246,3 +246,37 @@ header nav .wear:hover{color:var(--gold)}
  @keyframes peek{from{translate:5% 98%;opacity:0}to{translate:0 0;opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){.blaster{display:none}}
+
+/* Finn and Tucker can pop up beside either version of the poster. */
+.poster{overflow:clip}
+.dog-spot{position:absolute;z-index:4;left:clamp(41vw,530px,52vw);bottom:2vw;width:16vw;text-align:center}
+.dog-spot .find-dogs,.dog-spot a{display:block;width:100%;padding:0;background:none;color:var(--paper);font:700 2.22vw/1 var(--hand);white-space:nowrap;rotate:-5deg}
+.dog-spot span{display:block;paint-order:stroke fill;-webkit-text-stroke:.16em var(--ink);text-shadow:0 .08em var(--ink)}
+.find-dogs svg{width:46%;margin:0 auto .23em;rotate:-8deg;transition:transform .25s}
+.find-dogs:hover svg{transform:rotate(12deg) scale(1.08)}
+.dog-spot :is(.find-dogs,a):hover{background:none;color:var(--gold)}
+#dog-reveal{position:relative}
+#dog-reveal img{width:100%;height:auto;filter:drop-shadow(.35vw .4vw 0 var(--ink))}
+#dog-reveal span{position:relative;margin-top:-1.15em;rotate:4deg}
+#dog-reveal .hide-dogs{position:absolute;top:8%;left:0;padding:0;width:clamp(36px,3.2vw,60px);aspect-ratio:1;justify-content:center;background:#140929ba;border:1px solid #fff7;color:var(--paper);font:24px/1 Arial}
+#dog-reveal .hide-dogs:hover{color:var(--gold)}
+@media(max-width:760px){
+ .dog-spot{left:2.5vw;bottom:5vw;width:38vw}
+ .dog-spot .find-dogs,.dog-spot a{font-size:5.2vw}
+ .find-dogs svg{width:48%}
+}
+@media(prefers-reduced-motion:no-preference){
+ #dog-reveal a{animation:peek .4s cubic-bezier(.19,.84,.3,1.17)}
+}
+
+/* Preserve the printed rim of the O around Max’s WWW mark. */
+.wordmark .eye-trigger{
+ left:40.85%;top:28%;translate:-50% -50%;width:13.7%;height:32.5%;
+ border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;
+ background:#160923 url(media/wherehouse.svg) center 53% / 93% auto no-repeat;
+ cursor:pointer
+}
+@media(max-width:760px){
+ .wordmark .eye-trigger{width:11.3%}
+ .wordmark .eye-trigger::after{content:"";position:absolute;inset:-5px}
+}

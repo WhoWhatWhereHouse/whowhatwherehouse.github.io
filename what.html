@@ -12,13 +12,13 @@
 <link rel="preload" href="quick/sky-1700.webp" as="image" media="(min-width: 761px)">
 <link rel="preload" href="quick/thuggy-900.webp" as="image">
 <link rel="stylesheet" href="hub.css">
-<script defer src="hub.js?v=fast1"></script>
+<script defer src="hub.js?v=pups"></script>
 <link rel="stylesheet" href="prints.css">
 <link rel="stylesheet" href="poster.css?v=fast1">
 <script defer src="prints.js?v=fast1"></script>
 <link rel="stylesheet" href="imaginatorium.css">
 <script defer src="imaginatorium.js?v=fast1"></script>
-<link rel="stylesheet" href="experience.css?v=fast2">
+<link rel="stylesheet" href="experience.css?v=pups">
 <script src="experience.js?v=fast1" defer></script>
 </head>
 <body data-page="what">
@@ -73,6 +73,33 @@
       <svg viewBox="0 0 112 60" aria-hidden="true"><path d="M4 12C22 55 82 60 107 8M87 16l21-11-2 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button><span data-person="max"></span></div>
         <button class="hide-max" aria-label="Hide Max">×</button>
+      </div>
+      <div class="dog-spot">
+        <button class="find-dogs" type="button" aria-expanded="false" aria-controls="dog-reveal">
+          <svg viewBox="0 0 160 174" aria-hidden="true">
+            <g stroke="#100a24" stroke-width="6" stroke-linejoin="round">
+              <path fill="#87ffd1" d="M24 62Q28 17 84 13Q141 10 140 53Q140 79 105 94Q88 102 88 114L50 114Q49 83 78 71Q103 61 103 50Q96 34 74 48L63 69Z"/>
+              <path fill="#ff659e" d="M24 54Q28 9 84 5Q141 2 140 45Q140 71 105 86Q88 94 88 106L50 106Q49 75 78 63Q103 53 103 42Q96 26 74 40L63 61Z"/>
+              <g fill="#ff83b4" stroke-width="4">
+                <ellipse cx="40" cy="136" rx="8" ry="11" transform="rotate(-24 40 136)"/>
+                <ellipse cx="56" cy="123" rx="8" ry="12" transform="rotate(-10 56 123)"/>
+                <ellipse cx="76" cy="122" rx="8" ry="12" transform="rotate(12 76 122)"/>
+                <ellipse cx="93" cy="134" rx="8" ry="11" transform="rotate(25 93 134)"/>
+                <path d="M47 151Q67 121 87 150C99 171 77 168 67 165C55 169 35 171 47 151Z"/>
+              </g>
+            </g>
+            <path d="M39 39Q48 19 75 17" fill="none" stroke="#fff4dd" stroke-width="7" stroke-linecap="round"/>
+            <path fill="#fff4dd" d="M19 68Q21 86 35 88Q21 90 19 109Q17 90 3 88Q17 86 19 68ZM129 89Q131 111 149 113Q131 115 129 137Q127 115 109 113Q127 111 129 89Z"/>
+          </svg>
+          <span>Where are the dogs?</span>
+        </button>
+        <div id="dog-reveal" hidden>
+          <a href="https://formydawgs.org/" target="_blank" rel="noopener" aria-label="Finn and Tucker · Visit For My Dawgs (opens in a new tab)">
+            <img width="580" height="647" data-src="media/finn-and-tucker.png" alt="Tucker in a printed shirt curled up with Finn in his red harness">
+            <span>For My Dawgs ↗</span>
+          </a>
+          <button class="hide-dogs" type="button" aria-label="Hide Finn and Tucker">×</button>
+        </div>
       </div>
     </div>
   </section>

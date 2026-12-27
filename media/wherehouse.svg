@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 65" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Who What Wherehouse</title>
+  <path d="M4 29 43 5 82 29M12 29v22m62-22v22" stroke="#ff4088"/>
+  <path d="M7 55q9 6 18 0t18 0 18 0 18 0" stroke="#59ffba"/>
+  <defs>
+    <path id="sides" d="M8 31 16 46 22 31 27 45 31 25M78 31 70 46 64 31 59 45 55 25"/>
+    <path id="center" d="M33 30 37 54 43 36 49 54 53 30"/>
+  </defs>
+  <use href="#center" stroke="#0b0922" stroke-width="7"/>
+  <use href="#center" stroke="#ff318c" stroke-width="4.5"/>
+  <use href="#sides" stroke="#0b0922" stroke-width="7"/>
+  <use href="#sides" stroke="#21e7ed" stroke-width="4.5"/>
+</svg>

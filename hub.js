@@ -354,3 +354,22 @@ document.querySelectorAll('.blaster').forEach((gun,index)=>{
  });
  observer.observe(gun);
 });
+
+// Keep the nonprofit link separate from the first tap that reveals the dogs.
+if(document.querySelector('.dog-spot')){
+ const findDogs=document.querySelector('.find-dogs');
+ const dogs=document.getElementById('dog-reveal');
+ const portrait=dogs.querySelector('img');
+ function showDogs(show){
+  if(show && !portrait.hasAttribute('src'))portrait.src=portrait.dataset.src;
+  findDogs.setAttribute('aria-expanded',show);
+  findDogs.hidden=show;
+  dogs.hidden=!show;
+  (show ? dogs.querySelector('a') : findDogs).focus({preventScroll:true});
+ }
+ findDogs.onclick=()=>showDogs(true);
+ dogs.querySelector('.hide-dogs').onclick=()=>showDogs(false);
+ dogs.addEventListener('keydown',event=>{
+  if(event.key==='Escape')showDogs(false);
+ });
+}
