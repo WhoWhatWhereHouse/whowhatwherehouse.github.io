@@ -18,7 +18,7 @@
 <script defer src="prints.js?v=fast1"></script>
 <link rel="stylesheet" href="imaginatorium.css">
 <script defer src="imaginatorium.js?v=fast1"></script>
-<link rel="stylesheet" href="experience.css?v=pups">
+<link rel="stylesheet" href="experience.css?v=letter-o">
 <script src="experience.js?v=fast1" defer></script>
 </head>
 <body data-page="what">
@@ -28,7 +28,24 @@
     <div class="headline">
       <div class="place"><svg viewBox="0 0 48 25" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" aria-hidden="true"><path d="M2 13q5 5 11 0t11 0 11 0 11 0M2 20q5 5 11 0t11 0 11 0 11 0M15 11a9 9 0 0 1 18 0"/></svg>Santa Cruz, California</div>
       <div class="wordmark"><h1><img fetchpriority="high" srcset="quick/wherehouse-600.webp 600w, quick/wherehouse-960.webp 960w, quick/wherehouse-1440.webp 1440w, media/wherehouse.webp 1774w" sizes="(max-width: 760px) 89vw, 47vw" src="quick/wherehouse-1440.webp" width="1774" height="887" alt="Who What Wherehouse"></h1>
-      <button class="eye-trigger" aria-haspopup="dialog" aria-label="Try screen printing" title="Pull a print"></button></div>
+      <button class="eye-trigger" aria-haspopup="dialog" aria-label="Try screen printing" title="Pull a print">
+        <svg viewBox="0 0 210 252" aria-hidden="true">
+          <defs>
+            <pattern id="paper-grain" width="29" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+              <path d="M3 4h.6M18 7h.3M23 18h.8M9 15h.5" stroke="#310e33" stroke-opacity=".21" stroke-width="1.7" stroke-linecap="round"/>
+            </pattern>
+            <pattern id="ink-grain" width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+              <path d="M2 2v1" stroke="#280330" stroke-width="2.5" stroke-linecap="round"/>
+            </pattern>
+          </defs>
+          <ellipse cx="105" cy="126" rx="104" ry="125" fill="#fcf1cb"/>
+          <ellipse cx="105" cy="126" rx="104" ry="125" fill="url(#paper-grain)"/>
+          <path fill="#270535" d="M111 50C161 50 151 201 98 201C48 201 60 50 111 50Z"/>
+          <path class="letter-ink" fill="#fd1982" d="M110 82C136 81 122 180 98 180C75 181 82 85 110 82Z"/>
+          <path fill="url(#ink-grain)" d="M85 133L92 159L98 117L100 157L110 131L108 164L120 142L108 181L90 181Z"/>
+          <path fill="#270535" d="M88 150L93 166L97 148L97 176L105 153L102 176L113 156L106 182L92 182Z"/>
+        </svg>
+      </button></div>
       <p>Screen printing, custom builds &amp; private parties<br class="wide"> by <a href="who.html">Thug Shells &amp; Maximus Makes.</a></p>
       <div class="actions">
         <a class="button" href="#print">Explore the shop <svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="2" d="M10 1v17m-7-7 7 7 7-7"/></svg></a>
@@ -75,7 +92,7 @@
         <button class="hide-max" aria-label="Hide Max">×</button>
       </div>
       <div class="dog-spot">
-        <button class="find-dogs" type="button" aria-expanded="false" aria-controls="dog-reveal">
+        <button class="find-dogs" type="button" aria-label="Where are the dogs?" aria-expanded="false" aria-controls="dog-reveal">
           <svg viewBox="0 0 160 174" aria-hidden="true">
             <g stroke="#100a24" stroke-width="6" stroke-linejoin="round">
               <path fill="#87ffd1" d="M24 62Q28 17 84 13Q141 10 140 53Q140 79 105 94Q88 102 88 114L50 114Q49 83 78 71Q103 61 103 50Q96 34 74 48L63 69Z"/>
@@ -91,7 +108,6 @@
             <path d="M39 39Q48 19 75 17" fill="none" stroke="#fff4dd" stroke-width="7" stroke-linecap="round"/>
             <path fill="#fff4dd" d="M19 68Q21 86 35 88Q21 90 19 109Q17 90 3 88Q17 86 19 68ZM129 89Q131 111 149 113Q131 115 129 137Q127 115 109 113Q127 111 129 89Z"/>
           </svg>
-          <span>Where are the dogs?</span>
         </button>
         <div id="dog-reveal" hidden>
           <a href="https://formydawgs.org/" target="_blank" rel="noopener" aria-label="Finn and Tucker · Visit For My Dawgs (opens in a new tab)">

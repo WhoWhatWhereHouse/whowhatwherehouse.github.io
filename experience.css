@@ -252,7 +252,8 @@ header nav .wear:hover{color:var(--gold)}
 .dog-spot{position:absolute;z-index:4;left:clamp(41vw,530px,52vw);bottom:2vw;width:16vw;text-align:center}
 .dog-spot .find-dogs,.dog-spot a{display:block;width:100%;padding:0;background:none;color:var(--paper);font:700 2.22vw/1 var(--hand);white-space:nowrap;rotate:-5deg}
 .dog-spot span{display:block;paint-order:stroke fill;-webkit-text-stroke:.16em var(--ink);text-shadow:0 .08em var(--ink)}
-.find-dogs svg{width:46%;margin:0 auto .23em;rotate:-8deg;transition:transform .25s}
+.dog-spot .find-dogs{width:52%;margin:0 auto 1vw}
+.find-dogs svg{width:100%;rotate:-8deg;transition:transform .25s}
 .find-dogs:hover svg{transform:rotate(12deg) scale(1.08)}
 .dog-spot :is(.find-dogs,a):hover{background:none;color:var(--gold)}
 #dog-reveal{position:relative}
@@ -263,20 +264,20 @@ header nav .wear:hover{color:var(--gold)}
 @media(max-width:760px){
  .dog-spot{left:2.5vw;bottom:5vw;width:38vw}
  .dog-spot .find-dogs,.dog-spot a{font-size:5.2vw}
- .find-dogs svg{width:48%}
+ .dog-spot .find-dogs{width:52%;margin-bottom:2vw}
 }
 @media(prefers-reduced-motion:no-preference){
  #dog-reveal a{animation:peek .4s cubic-bezier(.19,.84,.3,1.17)}
 }
 
-/* Preserve the printed rim of the O around Max’s WWW mark. */
+/* The O doubles as the print demo button. */
 .wordmark .eye-trigger{
- left:40.85%;top:28%;translate:-50% -50%;width:13.7%;height:32.5%;
- border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;
- background:#160923 url(media/wherehouse.svg) center 53% / 93% auto no-repeat;
- cursor:pointer
+ left:40.85%;top:28.45%;translate:-50% -50%;width:12.8%;height:28.4%;
+ border-radius:50%;background:transparent;cursor:pointer
 }
+.wordmark .eye-trigger svg{width:100%;height:100%}
+.wordmark .eye-trigger:is(:hover,:focus-visible) .letter-ink{fill:var(--gold)}
 @media(max-width:760px){
- .wordmark .eye-trigger{width:11.3%}
- .wordmark .eye-trigger::after{content:"";position:absolute;inset:-5px}
+ .wordmark .eye-trigger{width:10.55%}
+ .wordmark .eye-trigger::after{content:"";position:absolute;inset:-6px}
 }
