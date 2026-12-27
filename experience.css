@@ -281,3 +281,19 @@ header nav .wear:hover{color:var(--gold)}
  .wordmark .eye-trigger{width:10.55%}
  .wordmark .eye-trigger::after{content:"";position:absolute;inset:-6px}
 }
+
+/* Each dog project has a wide website link and a separate social link. */
+#pack{align-items:stretch}
+#pack article{display:grid;min-width:0}
+#pack .pet-site,#pack .pet-social{grid-area:1/1}
+#pack .pet-site{display:flex;flex-direction:column;min-width:0}
+#pack .pet-site .text{margin-top:auto;min-height:48px;padding-block:.7em}
+#pack .pet-site:is(:hover,:focus-visible) :is(h2,.text){color:var(--gold)}
+#pack .pet-site:is(:hover,:focus-visible) .dogprint{outline:3px solid var(--gold);outline-offset:4px}
+#pack .pet-social{place-self:end;position:relative;min-height:48px;gap:.45em;color:#ff96bc;font-size:clamp(14px,1.15vw,24px)}
+#pack .pet-social:is(:hover,:focus-visible){color:var(--gold);text-decoration:underline;text-underline-offset:.25em}
+#pack article:last-child .dogprint{object-position:center 39%}
+@media(max-width:395px),(min-width:761px) and (max-width:855px){
+ #pack .pet-social{grid-area:auto;justify-self:start}
+ #pack .pet-site .text{padding-bottom:0}
+}
