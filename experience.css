@@ -179,12 +179,13 @@ header nav .wear:hover{color:var(--gold)}
 .duo :is(button,a){pointer-events:auto}
 .thug-photo,.maker{filter:drop-shadow(.45vw .55vw 0 #0a051d)}
 .jeep,.maker{position:absolute}
-.jeep{left:51%;width:41%;top:9vw;rotate:-3deg;z-index:1}
+.jeep{left:48%;width:38%;top:8.5vw;rotate:-3deg;z-index:1}
 .found .jeep{left:47%;width:34%;top:11vw}
-.maker{width:36%;left:69%;top:6.7vw;rotate:3deg}
+.maker{width:37%;left:65.5%;top:6vw;rotate:3deg;z-index:2}
 .duo .find-max,.person-tag,.person-tag .gallery-launch{padding:0;background:none;border:0;color:var(--paper);font:700 2.12vw/1 var(--hand);white-space:nowrap;text-shadow:0 2px 5px #100721,1px 1px 2px #100721}
-.duo .find-max{position:absolute;top:2.1vw;right:1vw;width:14%;display:block;rotate:7deg;z-index:2}
-.find-max svg{width:64%;margin:0 auto .27em;transition:transform .3s}
+.duo .find-max{position:absolute;right:1.5vw;top:18vw;width:20vw;display:block;z-index:2;font-size:3.7vw}
+.find-max svg{width:79%;margin:0 0 .12em auto;transition:transform .3s;rotate:5deg}
+.find-max span{display:block;rotate:-6deg;paint-order:stroke fill;-webkit-text-stroke:.16em var(--ink);text-shadow:0 .09em 0 var(--ink)}
 .find-max:hover svg{transform:rotate(-11deg) scale(1.08)}
 .person-tag{position:absolute;display:flex;align-items:center;gap:.25vw;z-index:3;top:2.5vw}
 .tag-shells{left:51%;rotate:-6deg}
@@ -217,10 +218,10 @@ header nav .wear:hover{color:var(--gold)}
 }
 @media(max-width:760px){
  .duo{position:relative;inset:auto;height:96vw;margin-top:5vw}
- .jeep{left:7%;width:85%;top:19vw}
+ .jeep{left:0;width:77%;top:18vw}
  .found .jeep{left:-2%;width:67%;top:22vw}
- .maker{left:42%;width:78%;top:15vw}
- .duo .find-max{top:0;right:2%;width:31%;font-size:5.3vw}
+ .maker{left:37%;width:76%;top:15vw}
+ .duo .find-max{top:38vw;right:2.5vw;width:42vw;font-size:8vw}
  .person-tag{font-size:5.3vw;top:2vw}
  .tag-shells{left:4%}
  .tag-max{left:50%}
