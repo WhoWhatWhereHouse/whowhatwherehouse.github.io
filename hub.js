@@ -356,21 +356,73 @@ document.querySelectorAll('.blaster').forEach((gun,index)=>{
  observer.observe(gun);
 });
 
-// Keep the nonprofit link separate from the first tap that reveals the dogs.
+// Decode both cutouts before starting the shared reveal, even on a slow connection.
 if(document.querySelector('.dog-spot')){
- const findDogs=document.querySelector('.find-dogs');
- const dogs=document.getElementById('dog-reveal');
- const portrait=dogs.querySelector('img');
- function showDogs(show){
-  if(show && !portrait.hasAttribute('src'))portrait.src=portrait.dataset.src;
-  findDogs.setAttribute('aria-expanded',show);
-  findDogs.hidden=show;
-  dogs.hidden=!show;
-  (show ? dogs.querySelector('a') : findDogs).focus({preventScroll:true});
+ const paw=document.querySelector('.find-dogs');
+ const pair=document.getElementById('dog-reveal');
+ let ready;
+ function prepareDogs(){
+  if(!ready)ready=Promise.all([...pair.querySelectorAll('img')].map(async img=>{
+   img.src=img.dataset.src;
+   try{await img.decode()}catch{img.hidden=true}
+  }));
+  return ready;
  }
- findDogs.onclick=()=>showDogs(true);
- dogs.querySelector('.hide-dogs').onclick=()=>showDogs(false);
- dogs.addEventListener('keydown',event=>{
+ function showDogs(show){
+  paw.setAttribute('aria-expanded',show);
+  paw.hidden=show;
+  pair.hidden=!show;
+  (show ? pair.querySelector('a') : paw).focus({preventScroll:true});
+ }
+ paw.addEventListener('pointerenter',prepareDogs,{once:true});
+ paw.addEventListener('focus',prepareDogs,{once:true});
+ paw.onclick=async()=>{
+  if(paw.hasAttribute('aria-busy'))return;
+  paw.setAttribute('aria-busy','true');
+  await prepareDogs();
+  paw.removeAttribute('aria-busy');
+  showDogs(true);
+ };
+ pair.querySelector('.hide-dogs').onclick=()=>showDogs(false);
+ pair.addEventListener('keydown',event=>{
   if(event.key==='Escape')showDogs(false);
  });
+}
+
+// Support a real pull as well as taps, Enter and Space.
+const nightShop=document.getElementById('after-dark');
+if(nightShop){
+ const cord=nightShop.querySelector('.pull-chain');
+ const photos=nightShop.querySelectorAll('.hoodie-shots img');
+ const products=nightShop.querySelectorAll('figcaption a');
+ let startY,dragged=false;
+ function changeHoodie(){
+  const dark=nightShop.classList.toggle('lights-out');
+  cord.setAttribute('aria-pressed',String(dark));
+  cord.querySelector('.pull-hint').textContent=dark?'Again!':'Pull me!';
+  products.forEach((link,i)=>{
+   link.hidden=i!==Number(dark);
+   photos[i].setAttribute('aria-hidden',String(link.hidden));
+  });
+ }
+ cord.onpointerdown=event=>{
+  if(!event.isPrimary || event.button!==0)return;
+  cord.setPointerCapture(event.pointerId);
+  startY=event.clientY;
+  dragged=false;
+ };
+ cord.onpointermove=event=>{
+  if(!cord.hasPointerCapture(event.pointerId))return;
+  const pull=Math.min(54,Math.max(0,event.clientY-startY));
+  cord.style.setProperty('--pull',pull+'px');
+  if(pull>=12)dragged=true;
+ };
+ cord.onpointerup=event=>{
+  if(cord.hasPointerCapture(event.pointerId) && dragged)changeHoodie();
+ };
+ cord.onlostpointercapture=()=>cord.style.removeProperty('--pull');
+ cord.onclick=event=>{
+  // Some browsers emit an extra click after a drag. Keyboard clicks have detail 0.
+  if(!dragged || !event.detail)changeHoodie();
+ };
 }

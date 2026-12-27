@@ -13,13 +13,13 @@
 <link rel="preload" href="quick/thuggy-900.webp" as="image">
 <link rel="preload" href="quick/max-squeegee-1080.webp" as="image">
 <link rel="stylesheet" href="hub.css">
-<script defer src="hub.js?v=artists"></script>
+<script defer src="hub.js?v=twopaws"></script>
 <link rel="stylesheet" href="prints.css">
 <link rel="stylesheet" href="poster.css?v=fast1">
 <script defer src="prints.js?v=fast1"></script>
 <link rel="stylesheet" href="imaginatorium.css">
 <script defer src="imaginatorium.js?v=fast1"></script>
-<link rel="stylesheet" href="experience.css?v=artists">
+<link rel="stylesheet" href="experience.css?v=twopaws">
 <script src="experience.js?v=fast1" defer></script>
 </head>
 <body data-page="what">
@@ -106,7 +106,8 @@
         </button>
         <div id="dog-reveal" hidden>
           <a href="https://formydawgs.org/" target="_blank" rel="noopener" aria-label="Finn and Tucker · Visit For My Dawgs (opens in a new tab)">
-            <img width="580" height="647" data-src="media/finn-and-tucker.png" alt="Tucker in a printed shirt curled up with Finn in his red harness">
+            <img class="finn" width="496" height="478" data-src="quick/finn-pop.png" alt="Finn with his paws up">
+            <img class="tucker" width="496" height="527" data-src="quick/tucker-pop.png" alt="Tucker in his cowboy hat">
             <span>For My Dawgs ↗</span>
           </a>
           <button class="hide-dogs" type="button" aria-label="Hide Finn and Tucker">×</button>
@@ -162,6 +163,42 @@
     <p id="instruction">Drag down to reveal the shirt.</p>
     <button class="print-again" hidden>Print again</button>
   </dialog>
+  <section id="after-dark" aria-labelledby="night-title">
+    <div class="night-title">
+      <div class="kicker">Wear the Wherehouse</div>
+      <h2 id="night-title">What happens<br> after dark<span>?</span></h2>
+    </div>
+    <div class="light-rig">
+      <button type="button" class="pull-chain" aria-label="Pull the cord to switch hoodies" aria-controls="hoodie-prints" aria-pressed="false">
+        <svg viewBox="0 0 124 142" class="bulb" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <g stroke="#ffc259" stroke-width="4" class="rays">
+            <path d="M27 39L15 29M15 67L3 64M18 97L5 102M33 119L24 131M60 126L59 139M90 118L98 130M105 95L119 99M110 65L121 62M96 38L108 28"/>
+          </g>
+          <path class="glass" d="M45 32C45 47 22 50 22 79a40 40 0 1 0 80 0C102 50 79 47 79 32Z" stroke="currentColor" stroke-width="4"/>
+          <path d="M33 80Q32 65 45 57" stroke="#fff" stroke-width="5"/>
+          <path class="filament" d="M48 75C48 54 79 56 77 73C76 83 61 81 61 92M61 103v1" stroke="#2a1340" stroke-width="7"/>
+          <path d="M41 34V12Q42 3 62 3T83 12V34Q62 40 41 34Z" fill="#312444" stroke="currentColor" stroke-width="3"/>
+          <path d="M42 17L82 13M42 26L82 22" stroke="currentColor" stroke-width="3"/>
+        </svg>
+        <span class="cord" aria-hidden="true"></span>
+        <span class="pull-hint" aria-hidden="true">Pull me!</span>
+      </button>
+    </div>
+    <figure id="hoodie-prints">
+      <div class="hoodie-shots">
+        <img loading="lazy" decoding="async" src="media/tour-reflective.webp" alt="Pink shell hoodie with the silver sleeves reflecting a flash">
+        <img loading="lazy" decoding="async" src="media/tour-glow.webp" alt="Blue glow-in-the-dark print on the sleeves and hood" aria-hidden="true">
+      </div>
+      <figcaption aria-live="polite">
+        <a href="https://maximusmakes.com/thug-shells-x-twitchcon-reflective-shell-hoodie" target="_blank" rel="noopener">Reflective shell <b></b></a>
+        <a href="https://maximusmakes.com/thug-shells-x-twitchcon-glow-in-the-dark-hoodie" target="_blank" rel="noopener" hidden>Glow in the dark <b></b></a>
+      </figcaption>
+    </figure>
+    <div class="night-copy">
+      <p>Max printed two hoodies for TwitchCon. One throws a camera flash right back at you. The other glows when the lights go out.</p>
+      <a class="text" href="where.html#swag">Make merch for my party <b></b></a>
+    </div>
+  </section>
   <section id="imaginatorium" aria-labelledby="imtitle">
     <div class="im-title">
       <h2 id="imtitle"><em>The Creation</em>Imaginatorium</h2>

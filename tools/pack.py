@@ -24,7 +24,7 @@ for folder in ['media','quick']:
 for f in ['index','what','where','who']:
  p=Path(f+'.html')
  text=p.read_text().replace('whowhatwherehouse.github.io','whowhatwherehouse.com')
- text=re.sub(r'<link rel="stylesheet".*?(?=<link rel="stylesheet" href="swag\.css|</head>)','<link rel="stylesheet" href="quick/site.css?v=1">\n<script defer src="quick/site.js?v=swag"></script>\n',text,count=1,flags=re.S)
+ text=re.sub(r'<link rel="stylesheet".*?(?=<link rel="stylesheet" href="swag\.css|</head>)','<link rel="stylesheet" href="quick/site.css?v=twopaws">\n<script defer src="quick/site.js?v=twopaws"></script>\n',text,count=1,flags=re.S)
  files[str(p)]=text.encode()
  for ref in re.findall('(?:src|href|poster|data-src|data-poster|data-full)="((?:media|quick)/[^"?]+)',text):
   assert ref in files,ref

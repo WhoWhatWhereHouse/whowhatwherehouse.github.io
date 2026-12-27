@@ -15,23 +15,54 @@
 <link rel="stylesheet" href="prints.css">
 <link rel="stylesheet" href="poster.css?v=fast1">
 <script defer src="prints.js?v=fast1"></script>
-<link rel="stylesheet" href="experience.css?v=petlinks">
+<link rel="stylesheet" href="experience.css?v=twopaws">
 </head>
 <body data-page="who">
 <header></header>
 <main>
   <section class="hero inner">
-    <div class="back pair"><img decoding="async" srcset="quick/shells-live-480.webp 480w, quick/shells-live-840.webp 840w" sizes="(max-width: 760px) 43vw, 24vw" src="quick/shells-live-840.webp" alt="Thug Shells laughing at the decks in pink and blue stage lights"><img decoding="async" srcset="quick/max-at-press-480.webp 480w, quick/max-at-press-840.webp 840w" sizes="(max-width: 760px) 43vw, 24vw" src="quick/max-at-press-840.webp" alt="Max grinning as he pulls a gold print at the press"></div>
+    <div class="back pair">
+      <figure><img decoding="async" srcset="quick/shells-live-480.webp 480w, quick/shells-live-840.webp 840w" sizes="(max-width: 760px) 43vw, 24vw" src="quick/shells-live-840.webp" alt="Thug Shells laughing at the decks in pink and blue stage lights"><figcaption><a href="#shells">Thug Shells</a></figcaption></figure>
+      <figure><img decoding="async" srcset="quick/max-at-press-480.webp 480w, quick/max-at-press-840.webp 840w" sizes="(max-width: 760px) 43vw, 24vw" src="quick/max-at-press-840.webp" alt="Max grinning as he pulls a gold print at the press"><figcaption><a href="#max">Maximus Makes</a></figcaption></figure>
+    </div>
+    <div class="pack-paw">
+      <button type="button" popovertarget="paw-links" aria-label="Discover Dog Drip and our nonprofit" aria-controls="paw-links">
+        <svg viewBox="0 0 186 180" aria-hidden="true">
+          <defs>
+            <g id="paw-shape">
+              <ellipse cx="33" cy="71" rx="16" ry="23" transform="rotate(-30 33 71)"/>
+              <ellipse cx="69" cy="40" rx="18" ry="26" transform="rotate(-12 69 40)"/>
+              <ellipse cx="115" cy="40" rx="18" ry="26" transform="rotate(13 115 40)"/>
+              <ellipse cx="152" cy="72" rx="16" ry="23" transform="rotate(31 152 72)"/>
+              <path d="M42 126C53 111 62 78 91 78S133 110 145 127C160 153 136 166 118 158Q92 148 68 158C43 168 25 148 42 126Z"/>
+            </g>
+          </defs>
+          <use href="#paw-shape" stroke="#100822" stroke-width="21" transform="translate(1 5)"/>
+          <use href="#paw-shape" stroke="#fff4dd" stroke-width="14"/>
+          <use href="#paw-shape" stroke="#180a2b" stroke-width="5" fill="#ff528d"/>
+          <path d="M23 62Q24 56 31 55M57 36Q56 24 66 22M105 36Q109 22 118 22M144 69Q149 56 156 57" fill="none" stroke="#ffdbb8" stroke-width="5" stroke-linecap="round"/>
+          <g stroke-linejoin="round" stroke="#190e2e" stroke-width="5" fill="#72ffca" paint-order="stroke fill">
+            <path d="M72 106Q72 87 94 87C122 87 122 110 103 118Q95 121 95 127H82Q82 114 92 110C104 105 104 97 94 98Q86 98 86 106Z"/>
+            <circle cx="88" cy="139" r="6"/>
+          </g>
+          <path d="M14 113q2 11 11 12-10 1-11 13-1-11-11-13 9-1 11-12M162 8q2 13 13 15-11 2-13 15-1-13-12-15 11-2 12-15" stroke="#180a2b" stroke-width="3" fill="#fff4dd"/>
+        </svg>
+      </button>
+      <nav popover id="paw-links" aria-label="Our dog projects">
+        <a href="https://surfcitydogdrip.com/" target="_blank" rel="noopener"><span>Shop dog gear</span>Surf City Dog Drip <b></b></a>
+        <a href="https://formydawgs.org/" target="_blank" rel="noopener"><span>Our nonprofit</span>For My Dawgs <b></b></a>
+        <button type="button" popovertarget="paw-links" popovertargetaction="hide" aria-label="Close dog projects">×</button>
+      </nav>
+    </div>
     <div class="headline">
       <div class="kicker"><i></i> Santa Cruz, California</div>
       <h1>WHO<span>?</span></h1>
-      <p>We’re Thug Shells and Maximus Makes, a husband-and-wife team with a print shop and a whole lot of talented neighbors.</p>
       <button data-brief="Collaboration">Let's collaborate <b></b></button>
     </div>
   </section>
   <section class="profiles">
-    <article id="shells"><div class="kicker">On the mic</div><div class="profile-title"><h2>Thug Shells</h2><span data-person="shells"></span></div><p>DJ, freestyle rapper and entertainer. Give her three words and a beat. Shells also runs the livestream studio and helps artists build their own broadcasts.</p><a class="text" href="https://thugshells.com/">Visit Thug Shells <b></b></a></article>
-    <article><div class="kicker">At the press</div><div class="profile-title"><h2>Maximus Makes</h2><span data-person="max"></span></div><p>An engineer with a soft spot for heavyweight cotton. Max prints apparel, weaves LEDs into clothes, builds tiny festival cars and designs laser shows.</p><a class="text" href="https://maximusmakes.com/">Visit Maximus Makes <b></b></a></article>
+    <article id="shells"><div class="kicker">On the mic</div><div class="profile-title"><h2>Thug Shells</h2><span data-person="shells"></span></div><p>I’m Thuggy. Shout three words at me during my DJ set and I’ll freestyle a whole verse around them. Bonus points if one’s your dog’s name. Back at the Wherehouse, I run our livestream studio and help artists set up their own.</p><a class="text" href="https://thugshells.com/">Visit Thug Shells <b></b></a></article>
+    <article id="max"><div class="kicker">At the press</div><div class="profile-title"><h2>Maximus Makes</h2><span data-person="max"></span></div><p>I’m Max. I’m an engineer and a sucker for a heavyweight tee. I screen print Thuggy’s tour merch, stitch LEDs into clothes and design laser shows. That fuzzy little festival car? I built it out of a kid’s electric Jeep.</p><a class="text" href="https://maximusmakes.com/">Visit Maximus Makes <b></b></a></article>
   </section>
   <section class="prints" id="prints" aria-label="Maximus Makes"><div class="kicker">Maximus Makes</div><h2>Behind the screen</h2><div class="choices" aria-label="Projects" role="group"><button aria-pressed="true" aria-controls="project-mint">Meet Max</button><button aria-pressed="false" aria-controls="project-pink">Wash day</button></div>
     <article id="project-mint" aria-label="Meet Max" >
@@ -83,7 +114,7 @@
     <article>
       <a class="pet-site" href="https://surfcitydogdrip.com/" target="_blank" rel="noopener" aria-label="Surf City Dog Drip website · See the gear (opens in a new tab)">
         <img class="dogprint" loading="lazy" decoding="async" src="quick/dog-tee-520.webp" data-full="media/dog-tee.webp" alt="One of the shop dogs modeling a black tee">
-        <div class="kicker">In the works</div>
+        <div class="kicker">For the shop dogs</div>
         <h2>Surf City Dog Drip</h2>
         <p>Hand-printed hoodies for the four-legged side of Santa Cruz. Made for chilly mornings by the water.</p>
         <span class="text">See the gear <b></b></span>
