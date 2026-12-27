@@ -8,12 +8,12 @@
 <meta name="description" content="Build a private party with DJs, lasers, magic, live screen printing and custom installations. The Wherehouse comes to you.">
 <link rel="icon" href="media/eye.svg">
 <link rel="stylesheet" href="hub.css">
-<script defer src="hub.js"></script>
+<script defer src="hub.js?v=wear"></script>
 <link rel="stylesheet" href="prints.css">
 <link rel="stylesheet" href="poster.css">
 <script defer src="prints.js"></script>
-<link rel="stylesheet" href="experience.css">
-<script src="experience.js" defer></script>
+<link rel="stylesheet" href="experience.css?v=wear">
+<script src="experience.js?v=kids" defer></script>
 </head>
 <body data-page="where">
 <header></header>
@@ -34,7 +34,7 @@
   <section id="builder" aria-labelledby="build-title">
     <div class="builder-intro"><h2 id="build-title">Build your party</h2><div class="kicker">Pick a party. Flip some switches.</div></div>
     <div class="presets" role="group" aria-label="Choose your starting point">
-      <button data-party="tiny" aria-pressed="true">Tiny Ravers</button>
+      <button data-party="kids" aria-pressed="true">KIDS</button>
       <button data-party="night" aria-pressed="false">After Dark</button>
       <button data-party="brand" aria-pressed="false">Brand Experiences</button>
       <button data-party="dream" aria-pressed="false">Dream Something Up</button>
@@ -59,6 +59,36 @@
         <img data-layer="apparel" src="media/prop-apparel.webp" alt="">
         <img data-layer="magic" src="media/prop-magic.webp" alt="">
         <img data-layer="car" src="media/prop-car.webp" alt="">
+        <svg data-layer="paint" viewBox="0 0 180 165" aria-hidden="true">
+          <defs><linearGradient id="balloon" x2=".25" y2="1"><stop stop-color="#ffcbeb"/><stop offset=".4" stop-color="#ff599d"/><stop offset=".78" stop-color="#d3268b"/><stop offset="1" stop-color="#ff8faa"/></linearGradient></defs>
+          <g fill="url(#balloon)" stroke="#231436" stroke-width="4" transform="rotate(-6 90 85)">
+            <rect x="55" y="90" width="21" height="57" rx="11" transform="rotate(-10 65 118)"/>
+            <rect x="110" y="90" width="22" height="56" rx="11" transform="rotate(-12 120 118)"/>
+            <rect x="129" y="50" width="21" height="55" rx="11" transform="rotate(33 139 77)"/>
+            <rect x="52" y="76" width="78" height="30" rx="16"/>
+            <rect x="41" y="93" width="25" height="56" rx="13" transform="rotate(10 53 121)"/>
+            <rect x="98" y="93" width="25" height="56" rx="13" transform="rotate(9 111 121)"/>
+            <rect x="40" y="44" width="25" height="48" rx="13" transform="rotate(-25 53 68)"/>
+            <rect x="33" y="6" width="23" height="48" rx="13" transform="rotate(-17 44 30)"/>
+            <rect x="8" y="36" width="50" height="29" rx="15"/>
+            <rect x="47" y="5" width="24" height="51" rx="13" transform="rotate(19 59 30)"/>
+            <path d="M9 49 2 44v12Z"/>
+          </g>
+          <path d="M17 55q3-5 11-4M71 85h26M52 35l3-10M134 71l7-12M47 128l2-14M104 118l2-11" fill="none" stroke="#ffe7ed" stroke-linecap="round" stroke-width="4"/>
+          <path fill="#ffdd79" d="m95 20 5 13 13 5-13 4-5 13-4-13-13-4 13-5Zm57 76 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/>
+        </svg>
+        <svg data-layer="hiphop" viewBox="0 0 180 165" aria-hidden="true">
+          <defs><pattern id="grille" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffe4ad"/><path d="M0 0 9 9M9 0 0 9" stroke="#8d475c" stroke-width="2"/></pattern></defs>
+          <g fill="none" stroke="#ffcb71" stroke-width="6" stroke-linecap="round"><path d="M142 24l10-12M152 45l19-4M151 65l13 6"/><path d="M45 41 26 26M47 64l-28 3" stroke="#83ffcd"/></g>
+          <g transform="rotate(37 90 84)" stroke="#1d1233" stroke-width="5">
+            <path d="M90 145q0 23 27 9t40 0" stroke="#84ffde" fill="none"/>
+            <path d="M69 57h42l-9 88H78Z" fill="#44244f"/><path d="M79 77l7 58" stroke="#8c78d7"/>
+            <circle cx="90" cy="42" r="32" fill="url(#grille)"/>
+            <rect x="54" y="37" width="72" height="10" rx="5" fill="#fa679f"/>
+            <path d="M72 75h36l-1 11H73Z" fill="#88ffd1"/>
+          </g>
+          <path d="M133 94v26q-17-2-15 11t23-2v-22l19-5v13q-18-1-15 12t23-3V84Z" fill="#ff84c2" stroke="#26123c" stroke-width="3"/>
+        </svg>
       </div>
       <div class="mixer">
         <div class="switches" role="group" aria-label="Party options">
@@ -67,6 +97,8 @@
           <button role="switch" data-gear="apparel" aria-checked="true"><span>Apparel<small>Custom merch &amp; live printing</small></span></button>
           <button role="switch" data-gear="magic" aria-checked="true"><span>Magic<small>A live show with Magicology</small></span></button>
           <button role="switch" data-gear="car" aria-checked="false"><span>Custom creations<small>Art cars &amp; one-off installations</small></span></button>
+          <button role="switch" data-gear="paint" data-kids-only aria-checked="false"><span>Face Paint &amp; Balloon Animals<small>Pick a design and take home a balloon buddy</small></span></button>
+          <button role="switch" data-gear="hiphop" data-kids-only aria-checked="false"><span>Hip Hop Workshop<small>Write a rhyme and try the mic with Thug Shells</small></span></button>
         </div>
         <button class="send-party" data-brief="Pop-up or private event">Ask about availability <b></b></button>
       </div>
@@ -79,10 +111,10 @@
       <h2>A birthday rave</h2>
       <p>For a recent birthday, Thug Shells DJ’d and kept the kids dancing. Max set up club-style lighting and made custom apparel for the birthday crew.</p>
       <p>Tell us who’s coming and where we’re headed. We can build the music, lights and merch around your guests, and bring Magicology in for a show.</p>
-      <a class="button" href="#builder" data-example="tiny">Plan a birthday <b></b></a>
+      <a class="button" href="#builder" data-example="kids">Plan a birthday <b></b></a>
     </div>
   </section>
-  <section class="prints" id="prints" aria-label="Thug Shells merch"><div class="kicker">Thug Shells merch</div><h2>Tour merch</h2>
+  <section class="prints" id="prints" aria-label="Thug Shells merch"><a class="wear-shop" href="https://maximusmakes.com/" target="_blank" rel="noopener">Wear the Wherehouse ↗</a><h2>Tour merch</h2>
     <article id="project-shells" aria-label="Tour gear" >
       <p>Watch the print run and swipe through designs by <a href="https://maximusmakes.com/shop" target="_blank" rel="noopener">Maximus&nbsp;Makes&nbsp;↗</a>.</p>
       <div class="filmstrip">

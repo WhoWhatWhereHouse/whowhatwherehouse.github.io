@@ -143,3 +143,33 @@
  .party-link b{display:none}
  .party-link{padding-inline:.85em}
 }
+
+[data-layer=paint],[data-layer=hiphop]{width:20%;top:19%;filter:drop-shadow(0 0 5px #260b3f) drop-shadow(0 0 12px #ff5b9966)}
+[data-layer=paint]{left:9%;rotate:-6deg}
+[data-layer=hiphop]{right:9%;rotate:5deg}
+@media(max-width:760px) and (min-height:540px){
+ #builder{overflow:clip}
+ .stage{position:sticky;top:14px;z-index:2;align-self:start;width:min(100%,55svh);justify-self:center}
+ .switches button{scroll-margin-top:min(66vw,43svh)}
+}
+
+header nav .wear{color:#ff8aba;display:flex;align-items:center;gap:.2em}
+header nav .wear span{font:700 1.12em/1 Space,sans-serif}
+header nav .wear:hover{color:var(--gold)}
+.wear-shop{display:inline-block;font:700 clamp(24px,2.35vw,46px)/1.2 var(--hand);color:#ff95bf;transform:rotate(-2deg)}
+.wear-shop:hover{color:var(--gold)}
+@media(min-width:761px) and (max-width:1020px){
+ header nav{left:49%;gap:2.1vw}
+ header nav a{font-size:12px}
+ header button{padding-inline:1em}
+}
+@media(max-width:540px){
+ header nav{gap:2.3vw}
+ header nav a{font-size:clamp(10px,2.52vw,13px)}
+ header .instagram{display:none}
+}
+@media(max-width:360px){
+ header nav{gap:1.8vw}
+ header nav a{font-size:9.5px}
+ header button,.party-link{font-size:10px}
+}

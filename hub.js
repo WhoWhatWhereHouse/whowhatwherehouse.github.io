@@ -8,7 +8,7 @@ const brand = `<a class="brand" href="what.html" aria-label="Who What Wherehouse
 <img src="media/eye.svg" alt="">
 <span>Who What<br>Wherehouse</span></a>`;
 document.querySelector('header').innerHTML = brand+`
-<nav aria-label="Main">${['who','what','where'].map(name=>`<a href="${name}.html" ${name===page?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
+<nav aria-label="Main">${['who','what','where'].map(name=>`<a href="${name}.html" ${name===page?'aria-current="page"':''}>${name}</a>`).join('')}<a class="wear" href="https://maximusmakes.com/" title="Wear the Wherehouse · Maximus Makes" target="_blank" rel="noopener">WEAR<span aria-hidden="true">↗</span></a></nav>
 <div class="contact-links">${instagram()}${page==='where'?'<a class="party-link" href="#builder">Book a party <b></b></a>':'<button data-brief="General project">Start a project <b></b></button>'}</div>`;
 document.querySelector('footer').innerHTML = brand+`<a href="mailto:${address}">${address}</a>${instagram("@whowhatwherehouse")}<span>Santa Cruz, CA &nbsp; / &nbsp; Invite only</span>`;
 const updates=document.querySelector('.pop-up-links');

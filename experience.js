@@ -2,7 +2,7 @@
  const builder=document.querySelector('#builder');
  if(builder){
   const presets={
-   tiny:['dj lights apparel magic','A birthday rave in kids’ sizes. Thug Shells takes requests, Max brings club lights and matching tees, and Magicology gets the grown-ups guessing too.'],
+   kids:['dj lights apparel magic','Thug Shells takes requests, Max brings club lights and matching tees, and Magicology gets the grown-ups guessing too. Add face paint and balloon animals or let the kids take the mic.'],
    night:['dj lights car','Turn a private dinner into a dance floor with a DJ set, lasers and a tiny festival vehicle. Give Shells three words for a surprise freestyle.'],
    brand:['dj apparel car','Guests pick a design and watch it come off the press. Add a host to work the crowd and a custom installation built around your launch.'],
    dream:['magic lights','A magic show in the garden? A light-up jacket that steals the show? Tell us the part you can picture and we’ll figure out how to build it.']
@@ -23,7 +23,10 @@
   function chooseParty(key){
    const [options,story]=presets[key];
    for(const button of buttons)button.setAttribute('aria-pressed',button.dataset.party===key);
-   for(const toggle of switches)toggle.setAttribute('aria-checked',options.split(' ').includes(toggle.dataset.gear));
+   for(const toggle of switches){
+    toggle.hidden=toggle.hasAttribute('data-kids-only') && key!=='kids';
+    toggle.setAttribute('aria-checked',!toggle.hidden && options.split(' ').includes(toggle.dataset.gear));
+   }
    builder.querySelector('.party-description').textContent=story;
    paint();
   }
@@ -33,7 +36,7 @@
    toggle.setAttribute('aria-checked',toggle.getAttribute('aria-checked')!=='true');
    paint();
   };
-  chooseParty('tiny');
+  chooseParty('kids');
  }
 
  const compare=document.querySelector('.compare');
