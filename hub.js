@@ -284,30 +284,7 @@ if(proof){
  again.onclick=reset;
 }
 
-if(page==='what'){
- const trigger=document.querySelector('.find-max');
- const photo=document.getElementById('max-reveal');
- const hide=photo.querySelector('.hide-max');
- const portrait=photo.querySelector('image');
- function loadPortrait(){
-  if(!portrait.hasAttribute('href'))portrait.setAttribute('href',portrait.dataset.src);
- }
- trigger.addEventListener('pointerenter',loadPortrait,{once:true});
- trigger.addEventListener('focus',loadPortrait,{once:true});
- function revealMax(show){
-  if(show)loadPortrait();
-  trigger.setAttribute('aria-expanded',show);
-  trigger.hidden=show;
-  photo.hidden=!show;
-  trigger.closest('.poster').classList.toggle('found',show);
-  (show?photo.querySelector('.gallery-launch'):trigger).focus({preventScroll:true});
- }
- trigger.onclick=()=>revealMax(true);
- hide.onclick=()=>revealMax(false);
- photo.onkeydown=e=>{if(e.key==='Escape')revealMax(false)};
-}
-
-// Each artist has their own pair of links, separate from the Wherehouse account.
+// The poster reveals Instagram. WHO also offers each artist’s website.
 const artists={
  shells:['Thug Shells','thugshells.com','thugshells'],
  max:['Maximus Makes','maximusmakes.com','maximus_makes']
@@ -315,12 +292,14 @@ const artists={
 document.querySelectorAll('[data-person]').forEach(slot=>{
  const id=slot.dataset.person;
  const [name,website,handle]=artists[id];
- slot.innerHTML=`<button type="button" aria-label="Show ${name} website and Instagram" aria-controls="links-${id}" aria-expanded="false" title="${name} links">?</button>
- <span id="links-${id}" hidden>
-  <a href="https://${website}/" target="_blank" rel="noopener" aria-label="${name} website" title="${website}">
+ const poster=!!slot.closest('.duo');
+ const label=poster?name+' on Instagram':name+' website and Instagram';
+ const mark=poster?'<svg viewBox="0 0 166 168" aria-hidden="true"><use href="#social-question"/></svg>':'?';
+ const site=poster?'':`<a href="https://${website}/" target="_blank" rel="noopener" aria-label="${name} website" title="${website}">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
-  </a>${instagram('',handle,name)}
- </span>`;
+  </a>`;
+ slot.innerHTML=`<button type="button" aria-label="Show ${label}" aria-controls="links-${id}" aria-expanded="false" title="${label}">${mark}</button>
+ <span id="links-${id}" hidden>${site}${instagram('',handle,name)}</span>`;
  const toggle=slot.querySelector('button'), links=toggle.nextElementSibling;
  function expand(open){
   toggle.setAttribute('aria-expanded',open);
@@ -342,7 +321,7 @@ document.querySelectorAll('[data-person]').forEach(slot=>{
  }
 });
 
-// Anchor each spray to its nozzle so it follows the photo as Max pops in.
+// Anchor each spray to its nozzle so it follows the photo on every screen.
 document.querySelectorAll('.blaster').forEach((gun,index)=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let timer;

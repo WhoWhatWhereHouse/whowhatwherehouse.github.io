@@ -179,14 +179,8 @@ header nav .wear:hover{color:var(--gold)}
 .duo :is(button,a){pointer-events:auto}
 .thug-photo,.maker{filter:drop-shadow(.45vw .55vw 0 #0a051d)}
 .jeep,.maker{position:absolute}
-.jeep{left:48%;width:38%;top:8.5vw;rotate:-3deg;z-index:1}
-.found .jeep{left:47%;width:34%;top:11vw}
-.maker{width:37%;left:65.5%;top:6vw;rotate:3deg;z-index:2}
-.duo .find-max,.person-tag,.person-tag .gallery-launch{padding:0;background:none;border:0;color:var(--paper);font:700 2.12vw/1 var(--hand);white-space:nowrap;text-shadow:0 2px 5px #100721,1px 1px 2px #100721}
-.duo .find-max{position:absolute;right:1.5vw;top:18vw;width:20vw;display:block;z-index:2;font-size:3.7vw}
-.find-max svg{width:79%;margin:0 0 .12em auto;transition:transform .3s;rotate:5deg}
-.find-max span{display:block;rotate:-6deg;paint-order:stroke fill;-webkit-text-stroke:.16em var(--ink);text-shadow:0 .09em 0 var(--ink)}
-.find-max:hover svg{transform:rotate(-11deg) scale(1.08)}
+.jeep{rotate:-3deg;z-index:1}
+.person-tag,.person-tag .gallery-launch{padding:0;background:none;border:0;color:var(--paper);font:700 2.12vw/1 var(--hand);white-space:nowrap;text-shadow:0 2px 5px #100721,1px 1px 2px #100721}
 .person-tag{position:absolute;display:flex;align-items:center;gap:.25vw;z-index:3;top:2.5vw}
 .tag-shells{left:51%;rotate:-6deg}
 .tag-max{left:75%;rotate:5deg}
@@ -194,9 +188,7 @@ header nav .wear:hover{color:var(--gold)}
 .person-tag :is(.meet-thuggy,.gallery-launch) svg{position:absolute;width:5vw;top:98%;left:45%;pointer-events:none}
 .person-tag .meet-thuggy svg{transform:scaleX(-1) rotate(-18deg)}
 .person-tag .gallery-launch svg{transform:rotate(48deg);left:8%}
-.duo :is(.find-max,.gallery-launch,.meet-thuggy):hover{color:var(--gold)}
-.duo .hide-max{position:absolute;right:1vw;top:1vw;z-index:3;border:1px solid #fff6;background:#140929ba;color:var(--paper);font:26px/1 Arial;padding:0;width:42px;height:42px;justify-content:center}
-.duo .hide-max:hover{color:var(--gold)}
+.duo :is(.gallery-launch,.meet-thuggy):hover{color:var(--gold)}
 [data-page=who] .inner h1{font-size:9vw;letter-spacing:-.08em}
 [data-page=who] .inner h1 span{color:var(--gold);display:inline-block;rotate:8deg;text-shadow:.018em .055em var(--pink)}
 .inner .pair img:first-child{object-position:53% 56%}
@@ -218,36 +210,42 @@ header nav .wear:hover{color:var(--gold)}
 }
 @media(max-width:760px){
  .duo{position:relative;inset:auto;height:96vw;margin-top:5vw}
- .jeep{left:0;width:77%;top:18vw}
- .found .jeep{left:-2%;width:67%;top:22vw}
- .maker{left:37%;width:76%;top:15vw}
- .duo .find-max{top:38vw;right:2.5vw;width:42vw;font-size:8vw}
  .person-tag{font-size:5.3vw;top:2vw}
  .tag-shells{left:4%}
- .tag-max{left:50%}
  .person-tag :is(.meet-thuggy,.gallery-launch) svg{width:11vw}
- .duo .hide-max{right:1.5vw;top:15vw;width:36px;height:36px}
- .tag-max [data-person]>span{left:4px}
  [data-page=who] .inner h1{font-size:18vw}
  .profiles .profile-title h2{font-size:7.2vw}
  .profile-title [data-person]>span{top:auto;left:0;right:auto}
 }
 @media(max-width:420px){
- .tag-max [data-person]>span{left:4px}
  .profile-title [data-person]>span{top:90%;right:0;left:auto}
 }
-@media(max-width:360px){
- .tag-max [data-person]>span{left:auto;right:0;top:90%}
- .tag-max:has([aria-expanded=true]) .gallery-launch svg{visibility:hidden}
-}
 @media(prefers-reduced-motion:no-preference){
- .jeep{transition:width .37s,left .37s,top .37s}
  .maker{animation:peek .46s cubic-bezier(.19,.84,.3,1.17)}
  @keyframes peek{from{translate:5% 98%;opacity:0}to{translate:0 0;opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){.blaster{display:none}}
 
-/* Finn and Tucker can pop up beside either version of the poster. */
+/* Both artists are on the poster from the start. */
+.duo .jeep{left:47%;width:34%;top:11vw}
+.duo .maker{width:37%;left:65.5%;top:6vw;rotate:3deg;z-index:2}
+.duo .person-tag{gap:max(7px,.7vw)}
+.person-tag [data-person]{width:clamp(44px,4.2vw,92px);height:clamp(44px,4.2vw,92px)}
+.person-tag [data-person] button{rotate:0deg;filter:drop-shadow(1px 3px 2px #0d061c99)}
+.person-tag [data-person] button:hover{rotate:-10deg}
+.person-tag [data-person]>span{inset:5%;justify-content:center}
+.person-tag [data-person] .instagram{height:100%;width:100%;border:0}
+.person-tag [data-person] .instagram svg{width:63%;height:auto;display:block}
+@media(max-width:760px){
+ .duo .jeep{left:-2%;width:67%;top:22vw}
+ .duo .maker{left:37%;width:76%;top:15vw}
+ .duo .tag-max{left:54%}
+ .person-tag [data-person]{width:max(44px,10.8vw);height:max(44px,10.8vw)}
+ .person-tag [data-person]>span{inset:2%}
+ .tag-max:has([aria-expanded=true]) .gallery-launch svg{visibility:visible}
+}
+
+/* Finn and Tucker */
 .poster{overflow:clip}
 .dog-spot{position:absolute;z-index:4;left:clamp(41vw,530px,52vw);bottom:2vw;width:16vw;text-align:center}
 .dog-spot .find-dogs,.dog-spot a{display:block;width:100%;padding:0;background:none;color:var(--paper);font:700 2.22vw/1 var(--hand);white-space:nowrap;rotate:-5deg}
