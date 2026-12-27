@@ -1,0 +1,102 @@
+/* The merch station on WHERE */
+.swag-link{display:block;width:fit-content;color:var(--gold);margin:-.35em 0 .8em;padding:.33em 0;font:700 clamp(15px,1.13vw,24px)/1.1 Space,sans-serif}
+.swag-link:hover,#swag .kicker:hover{color:var(--paper)}
+#swag{
+ --faded:#c9bfdc;
+ display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;
+ gap:1.5em 5vw;align-items:center;
+ padding:clamp(48px,5vw,124px) var(--pad);
+ background:radial-gradient(ellipse at 22% 52%,#412060 0%,#211237 29%,transparent 57%),#100a20;
+ border-top:1px solid #fff3;overflow:clip
+}
+.swag-intro{grid-column:2}
+#swag .kicker{color:#ff91b9;transform:rotate(-3deg)}
+#swag h2{margin:.22em 0 .3em}
+#swag h2 span{color:var(--gold)}
+#swag .swag-intro p{font-size:clamp(16px,1.26vw,28px);max-width:47ch;text-wrap:pretty}
+.swag-studio{grid-area:1/1/3/2;min-width:0;text-align:center;align-self:center}
+.swag-proof{position:relative;isolation:isolate;margin:0 0 2em}
+.swag-proof:before,.swag-proof:after{
+ content:'';position:absolute;inset:-26% -9%;z-index:-1;pointer-events:none
+}
+.swag-proof:before{
+ background:radial-gradient(circle,#ff74e1 1.2px,transparent 1.6px) 0 0/7px 7px;
+ mask-image:radial-gradient(ellipse,#000 10%,#0006 46%,transparent 69%);
+ transform:rotate(-10deg)
+}
+.swag-proof:after{
+ inset:-4% -2% 2%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 380'%3E%3Cg fill='none' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%2367ffc1' d='M98 44q2 36 25 34-27 6-29 36-2-32-26-32 26-3 30-38ZM505 228q1 26 19 29-21 3-24 32-1-31-21-32 24-3 26-29Z'/%3E%3Cpath stroke='%23ff80b0' d='m54 101 5 21m-13-8 21-5m439-51 7-26m6 33 23-16m-18 25 29-1M109 279l-29 6m36 5-20 21m31-15-8 23'/%3E%3Cpath stroke='%23fff4dd' d='M459 301v24m-12-12 24-1M143 54l-3-22m-9 12 20-4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat
+}
+.swag-stage{aspect-ratio:600/375;position:relative;filter:drop-shadow(0 18px 14px #09042199);user-select:none;-webkit-user-select:none}
+.swag-stage.editable{cursor:grab;touch-action:none}
+.swag-stage.editable:active{cursor:grabbing}
+.swag-stage svg{pointer-events:none;overflow:visible}
+.swag-stage text{text-anchor:middle;font:700 100px var(--display);fill:#261041;letter-spacing:-.04em}
+.swag-caption{display:block;position:relative;width:fit-content;max-width:100%;margin:-.16em auto 0;padding:.13em .75em .22em;color:var(--ink);background:var(--paper);font:700 clamp(22px,2.1vw,48px)/1.1 var(--hand);transform:rotate(-4deg);box-shadow:.15em .15em 0 var(--pink)}
+.swag-tools,.swag-upload,.swag-tools label,.swag-actions{display:flex;align-items:center;justify-content:center;gap:1.2em}
+.swag-tools{margin-bottom:1em}
+.swag-tools label{gap:.6em;margin:0}
+.swag-tools input{width:min(17vw,250px);accent-color:var(--gold)}
+#swag-try{color:var(--gold);background:var(--ink);box-shadow:0 0 0 1.5px currentColor;padding:.88em 1.4em}
+#swag-try svg{width:1.24em;flex:none}
+#swag-try:hover{color:var(--paper)}
+#swag-status,.swag-config p{color:var(--faded);margin:1em 0 0;font-size:clamp(14px,1.02vw,22px);text-wrap:pretty}
+.swag-config{grid-area:2/2;min-width:0;align-self:start;padding:0;font-size:clamp(16px,1.13vw,24px)}
+.swag-items{display:grid;gap:.55em;grid-template-columns:repeat(4,minmax(0,1fr))}
+.swag-items button{
+ flex-direction:column;gap:.45em;width:100%;color:var(--paper);background:#19102e;
+ border:1px solid #8f78a288;border-radius:.7em;box-shadow:none;
+ padding:.8em 0;font-size:clamp(13px,1.05vw,24px)
+}
+.swag-items button svg{width:2em}
+.swag-items button:hover{transform:none;border-color:var(--gold);color:var(--gold)}
+.swag-items button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.swag-fields{display:grid;grid-template-columns:1fr minmax(8.2em,29%);gap:1em}
+.swag-config label{margin:1em 0 0;min-width:0}
+.swag-config small{color:var(--faded);font-weight:500}
+.swag-config :is(input,textarea){
+ display:block;margin:.35em 0 0;width:100%;min-width:0;padding:.65em .8em;
+ color:var(--paper);background:#0d071b;border:1px solid #9982b199;border-radius:8px;font:500 1em/1.35 Space,sans-serif
+}
+.swag-config ::placeholder{color:#b3a8c6}
+.swag-actions{margin-top:1.25em;justify-content:start;flex-wrap:wrap;gap:.6em 1.8em}
+.swag-actions button[value=only],#swag-remove,#swag-center,.swag-summary button{
+ background:none;box-shadow:none;color:var(--paper);padding:.6em 0;transform:none;
+ text-decoration:underline;text-underline-offset:4px
+}
+.swag-actions button[value=only]:hover,#swag-remove:hover,#swag-center:hover,.swag-summary button:hover{color:var(--gold)}
+.swag-summary{padding:.9em 1em .6em;border:1px dashed #67ffc188;border-radius:10px;margin-top:1em}
+.swag-summary output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--paper);line-height:1.4}
+.swag-summary :is(button,a){display:inline-block;font:700 14px Space,sans-serif}
+.swag-summary a{margin-right:1.3em;padding:.6em 0;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+@media(min-width:761px) and (max-width:1040px){
+ #swag{grid-template-columns:40% 1fr;column-gap:4vw}
+ .swag-items button{font-size:12px}
+ .swag-actions{column-gap:1.1em}
+ .swag-actions button{font-size:14px}
+ .swag-studio{position:sticky;top:20px}
+}
+@media(max-width:760px){
+ #swag{display:flex;flex-direction:column;gap:1.35em;padding-block:10vw;background:radial-gradient(ellipse 90% 32% at 40% 31%,#432060,transparent),#120b24}
+ #swag>*{width:100%}
+ #swag h2{font-size:clamp(36px,9vw,60px)}
+ .swag-proof{max-width:440px;margin:0 auto 1.65em}
+ .swag-tools input{width:38vw}
+ .swag-config{max-width:100%}
+ .swag-fields{grid-template-columns:1fr 7.6em;gap:.6em}
+ .swag-items{gap:7px}
+ .swag-items button{font-size:clamp(12px,3.1vw,16px)}
+ .swag-items button svg{width:1.75em}
+ .swag-config label{margin-top:.7em}
+ .swag-actions{column-gap:1.1em;justify-content:space-between}
+ .swag-actions button{font-size:clamp(14px,3.5vw,18px);gap:.5em}
+ .swag-config p{text-align:center}
+}
+@media(max-width:370px){
+ .swag-items{gap:5px}
+ .swag-items button{font-size:11px}
+ .swag-actions{flex-direction:column}
+ .swag-fields{grid-template-columns:1fr 6em}
+ .swag-fields input{padding-inline:.5em}
+}

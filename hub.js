@@ -24,6 +24,9 @@ const prompts={
  'Livestream consulting':'What are you streaming and where do you need help?',
  'Collaboration':'Tell us a little about yourself and your idea.'
 };
+const swagTopic='Custom party swag';
+const swagDrafts=new Map();
+if(document.getElementById('swag'))prompts[swagTopic]='When do you need the merch? Any sizes, colors or other details?';
 document.body.insertAdjacentHTML('beforeend',`
 <dialog class="brief" aria-labelledby="title">
 <button class="close" aria-label="Close">×</button>
@@ -36,7 +39,12 @@ document.body.insertAdjacentHTML('beforeend',`
     <div class="when"><label>Event date<input type="date" name="when"></label><label>Guests<input type="number" min="1" name="guests" placeholder="Approx."></label></div>
     <label>City or venue<input name="city" maxlength="100" placeholder="Where should we bring the party?"></label>
   </div>
-  <label>Your idea<textarea name="idea" maxlength="900" rows="4"></textarea></label>
+  <div class="swag-summary" hidden>
+    <output name="swag"></output>
+    <a href="#swag">Edit swag</a>
+    <button type="button">Remove from request</button>
+  </div>
+  <label><span>Your idea</span><textarea name="idea" maxlength="900" rows="4"></textarea></label>
   <button type="submit">Open email draft <b></b></button>
   <p>Review your draft and attach artwork in your email app. You can also write to <a href="mailto:${address}">${address}</a>.</p>
 </form></dialog>`);
@@ -46,6 +54,13 @@ const {topic,idea,method}=form.elements;
 const eventFields=form.querySelector('.event-fields');
 const eventTopic='Pop-up or private event';
 const drafts=new Map();
+const swagSummary=form.querySelector('.swag-summary');
+swagSummary.querySelector('a').onclick=()=>dialog.close();
+swagSummary.querySelector('button').onclick=()=>{
+ swagDrafts.delete(topic.value);
+ choose(topic.value);
+ idea.focus();
+};
 function partySelection(){
  const preset=document.querySelector('[data-party][aria-pressed=true]');
  if(!preset)return '';
@@ -56,23 +71,29 @@ let active;
 function choose(value){
  if(active)drafts.set(active,idea.value);
  active=topic.value=value;
- dialog.querySelector('h2').textContent=value===eventTopic?'Plan your party':value==='Custom build'?'Pitch your idea':'Start a project';
+ dialog.querySelector('h2').textContent=value===eventTopic?'Plan your party':value===swagTopic?'Party swag':value==='Custom build'?'Pitch your idea':'Start a project';
  eventFields.hidden=value!==eventTopic;
  for(const input of eventFields.querySelectorAll('input'))input.disabled=eventFields.hidden;
  const summary=eventFields.querySelector('.selection');
  summary.textContent=partySelection();
  summary.hidden=!summary.textContent;
+ const apparelOff=value===eventTopic && !document.querySelector('[data-gear="apparel"][aria-checked="true"]');
+ form.elements.swag.value=apparelOff?'':swagDrafts.get(value)||'';
+ swagSummary.hidden=!form.elements.swag.value;
+ idea.previousElementSibling.textContent=swagSummary.hidden?'Your idea':'Anything else?';
  method.parentElement.hidden=value!=='Print order';
  if(value==='Print order')method.value=document.querySelector('details[open] summary')?.textContent||'Help me choose';
  idea.placeholder=prompts[value];
  idea.value=drafts.get(value)||'';
 }
 topic.onchange=()=>choose(topic.value);
-document.querySelectorAll('[data-brief]').forEach(button=>button.onclick=()=>{
- choose(button.dataset.brief);
+function openBrief(value,swag){
+ if(swag)swagDrafts.set(value,swag);
+ choose(value);
  dialog.showModal();
  dialog.scrollTop=0;
-});
+}
+document.querySelectorAll('[data-brief]').forEach(button=>button.onclick=()=>openBrief(button.dataset.brief));
 dialog.querySelector('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 form.onsubmit=e=>{
@@ -86,6 +107,7 @@ form.onsubmit=e=>{
    if(value)lines.push(title+' — '+value);
   }
  }
+ if(!swagSummary.hidden)lines.push(form.elements.swag.value);
  const body=['Hi Who What Wherehouse,',lines.filter(Boolean).join('\n'),idea.value.trim()||'I’d love to talk about this project.'].filter(Boolean).join('\n\n');
  location.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 };

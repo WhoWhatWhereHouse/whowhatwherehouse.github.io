@@ -10,12 +10,14 @@
 <link rel="preload" href="media/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="quick/workroom-1152.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="hub.css">
-<script defer src="hub.js?v=fast1"></script>
+<script defer src="hub.js?v=swag"></script>
 <link rel="stylesheet" href="prints.css">
 <link rel="stylesheet" href="poster.css?v=fast1">
 <script defer src="prints.js?v=fast1"></script>
 <link rel="stylesheet" href="experience.css?v=fast1">
 <script src="experience.js?v=fast1" defer></script>
+<link rel="stylesheet" href="swag.css?v=1">
+<script src="swag.js?v=1" defer></script>
 </head>
 <body data-page="where">
 <header></header>
@@ -96,7 +98,8 @@
         <div class="switches" role="group" aria-label="Party options">
           <button role="switch" data-gear="dj" aria-checked="true"><span>Entertainment<small>DJ, freestyle &amp; hosting</small></span></button>
           <button role="switch" data-gear="lights" aria-checked="true"><span>Lighting<small>Club lights, LEDs &amp; lasers</small></span></button>
-          <button role="switch" data-gear="apparel" aria-checked="true"><span>Apparel<small>Custom merch &amp; live printing</small></span></button>
+          <button role="switch" data-gear="apparel" aria-checked="true"><span>Apparel &amp; swag<small>Custom merch &amp; live printing</small></span></button>
+          <a class="swag-link" href="#swag">Design your party swag ↓</a>
           <button role="switch" data-gear="magic" aria-checked="true"><span>Magic<small>A live show with Magicology</small></span></button>
           <button role="switch" data-gear="car" aria-checked="false"><span>Custom creations<small>Art cars &amp; one-off installations</small></span></button>
           <button role="switch" data-gear="paint" data-kids-only aria-checked="false"><span>Face Paint &amp; Balloon Animals<small>Pick a design and take home a balloon buddy</small></span></button>
@@ -105,6 +108,47 @@
         <button class="send-party" data-brief="Pop-up or private event">Ask about availability <b></b></button>
       </div>
     </div>
+  </section>
+  <section id="swag" aria-labelledby="swag-title">
+    <div class="swag-intro">
+      <a class="kicker" href="https://maximusmakes.com/" target="_blank" rel="noopener">Made by Maximus Makes ↗</a>
+      <h2 id="swag-title">Party swag<span>.</span></h2>
+      <p>Put your inside joke on a tee. Or a pair of socks. Try a name, drop in a PNG, or tell Max what to draw.</p>
+    </div>
+    <div class="swag-studio">
+      <div class="swag-proof">
+        <div class="swag-stage" role="group" aria-label="Merch preview" aria-describedby="swag-status"></div>
+        <span class="swag-caption" aria-live="polite"></span>
+      </div>
+      <div class="swag-tools" hidden>
+        <label>Size <input type="range" min="25" max="240" value="100" id="swag-scale" aria-label="Artwork size"></label>
+        <button type="button" id="swag-center">Recenter</button>
+      </div>
+      <div class="swag-upload">
+        <input type="file" id="swag-file" accept="image/png,.png" hidden>
+        <button type="button" id="swag-try">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>
+          <span>Try your PNG</span>
+        </button>
+        <button type="button" id="swag-remove" hidden>Remove PNG</button>
+      </div>
+      <div id="swag-status" role="status">Preview only. Your file stays on this device.</div>
+    </div>
+    <form class="swag-config">
+      <div class="swag-items" role="group" aria-label="Pick a product"></div>
+      <div class="swag-fields">
+        <label>Party name <small>(optional)</small><input name="lettering" maxlength="36" placeholder="Maya’s disco rodeo" autocomplete="off"></label>
+        <label>Quantity<input name="quantity" type="number" min="1" step="1" placeholder="How many?" inputmode="numeric"></label>
+      </div>
+      <label>Describe your idea <small>(optional)</small>
+        <textarea name="concept" rows="2" maxlength="500" placeholder="A disco ball in a cowboy hat. Hot pink ink, please."></textarea>
+      </label>
+      <div class="swag-actions">
+        <button type="submit" value="party">Add to my party <b></b></button>
+        <button type="submit" value="only">Just the swag <b></b></button>
+      </div>
+      <p>Review your request before opening an email draft.</p>
+    </form>
   </section>
   <div class="motto">We make the merch. We make the magic. <span>We make the whole damn party.</span></div>
   <section class="split" id="party">
